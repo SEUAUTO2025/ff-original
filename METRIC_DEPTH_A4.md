@@ -6,6 +6,13 @@
 
 所有实验参数、模型路径及数据路径集中在 `configs/metric_depth_a4_kitti.json`。
 
+80% 保留率对照使用 `configs/metric_depth_a4_kitti_r80.json`，与上述 50% 配置仅有
+`policy.min_track_ratio` 从 `0.5` 改为 `0.8` 的差异。锚龄仍为 A4，模型、图像预处理、
+PnP 门槛和评分方式均保持一致。将下方命令的配置改为该文件，输出目录改为
+`/root/autodl-tmp/ff-original-runs/r80-20261207/depthpro2_l`，并使用新的
+`metric-a4-r80-depthpro2_l-20261207-001` run-key；其余模型按同样方式替换名称。
+50% 的旧结果保留在原目录。提高阈值是否改善完整轨迹，需要以实测结果判断。
+
 ```bash
 cd /root/autodl-tmp/ff-original
 /root/autodl-tmp/ff-original-env/bin/python -u -m metric_relay.run \
@@ -21,7 +28,7 @@ cd /root/autodl-tmp/ff-original
 
 1. 第一帧预测度量深度，位姿设为单位矩阵。使用数据集内参将角点反投影成三维点，建立锚点。
 2. 普通帧通过上一帧灰度图及二维点做 LK；二维位置逐帧更新，三维地标仍固定在真实深度锚点坐标系中。PnP 求出锚点到当前帧的变换 `T_cur_anchor`，输出 `pose_cur = pose_anchor @ inverse(T_cur_anchor)`。
-3. 锚龄达到 4、存活点数低于锚点初始有效点数的 50%，或 PnP 失败时，预测**当前帧**深度。无未来帧、无真值位姿输入。当前帧随后成为供下一帧使用的新锚点。
+3. 锚龄达到 4、存活点数与锚点初始有效点数之比低于配置的 `min_track_ratio`（原对照 50%，r80 对照 80%），或 PnP 失败时，预测**当前帧**深度。无未来帧、无真值位姿输入。当前帧随后成为供下一帧使用的新锚点。这个累计 LK 保留率门槛独立于 PnP 内点比例和空间分布检查。
 4. 新锚点的位姿通过**反向 PnP**求得：重新检测前一帧角点并 LK 到当前帧，用当前帧的新深度和内参将当前二维点反投影成三维点；以其在前一帧的二维位置为观测，PnP 得到 `T_prev_cur`，于是 `pose_cur = pose_prev @ T_prev_cur`。重新检测角点可补充之前接力流失的点。
 5. 接力帧深度由原锚点深度、相对变换和当前内参进行四邻域投影，碰撞保留近表面。未覆盖位置保持深度 0 且 `valid=false`，不当成真实深度。默认不以覆盖率触发刷新；可通过 `min_coverage` 启用该条件。
 
