@@ -1,0 +1,166 @@
+[
+  {
+    "id": "b12_05-10_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        5,
+        10
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  },
+  {
+    "id": "b12_06-08_13-15_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        6,
+        8
+      ],
+      [
+        13,
+        15
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  },
+  {
+    "id": "b12_08-10_13-15_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        8,
+        10
+      ],
+      [
+        13,
+        15
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  },
+  {
+    "id": "b12_06-07_09-10_13-14_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        6,
+        7
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        13,
+        14
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  },
+  {
+    "id": "b12_05-06_09-10_14-15_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        14,
+        15
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  },
+  {
+    "id": "b12_06-07_09-10_13-13_15-15_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        6,
+        7
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  },
+  {
+    "id": "b12_06-07_09-10_14-14_21-21_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        6,
+        7
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        21,
+        21
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  },
+  {
+    "id": "b12_06-06_08-08_10-10_13-13_15-15_21-21_typed_independent",
+    "blocks": 12,
+    "cuts": [
+      [
+        6,
+        6
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        21,
+        21
+      ]
+    ],
+    "kind": "typed",
+    "method": "independent"
+  }
+]

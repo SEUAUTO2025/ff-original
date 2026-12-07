@@ -1,0 +1,25 @@
+{
+  "id": "b16_01-01_05-10_12-12_typed_rollout_dense_v1",
+  "blocks": 16,
+  "cuts": [
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      12,
+      12
+    ]
+  ],
+  "kind": "typed",
+  "method": "rollout_dense_v1",
+  "maps": [
+    "/root/autodl-tmp/outputs/lingbot2_training_free/maps/01_01_typed.pt",
+    "/root/autodl-tmp/outputs/lingbot2_pruning_limit_resume/state_calibration/dense/maps/01-01_05-10.pt",
+    "/root/autodl-tmp/outputs/lingbot2_pruning_limit_resume/state_calibration/dense/maps/01-01_05-10_12-12.pt"
+  ]
+}

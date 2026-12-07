@@ -1,0 +1,49 @@
+{
+  "cases": [
+    [
+      "primary",
+      "kitti/09",
+      448
+    ],
+    [
+      "primary",
+      "7scenes/pumpkin",
+      448
+    ],
+    [
+      "primary",
+      "vbr/colosseo_train0_processed_aligned",
+      448
+    ],
+    [
+      "transfer",
+      "kitti/05",
+      384
+    ],
+    [
+      "transfer",
+      "7scenes/heads",
+      384
+    ],
+    [
+      "transfer",
+      "vbr/ciampino_train1_processed_aligned",
+      384
+    ]
+  ],
+  "arms": [
+    "a4_direct",
+    "a8_direct",
+    "a8_relay",
+    "a4_direct_legacy",
+    "a4_direct_half",
+    "a8_direct_half",
+    "a8_relay_half"
+  ],
+  "repeats": 2,
+  "plan": "File decode/upload, true trunk, matching and fallback, depth/confidence, intrinsics, camera encoding and pose to CPU. Opposite timing order within each scene. 448-frame primary and 384-frame transfer per domain. GT poses, fixed native teacher scale, independent registered RGB-D on two indoor scenes. All inputs remain 512x288; every persistent write executes the complete genuine neural encoder, frame/global trunk and camera head. We verify native poses on all permanent writes against the A4 original baseline. An ordinary match can never add a permanent memory entry.",
+  "write_rule": "The first 8 raw frames use original initialization. Alternation counts all official postprefix mandatory writes. Even ordinal native dense; odd ordinal goes through exactly Prefix.directwarp. For a candidate in the new genuine-root rule, if the last genuine 3D anchor already reached the A4/A8 maximum, run DPT on the same pass. Otherwise reconstruct using exact native camera plus the original four-neighbor source depth splat; original coverage AND positive source-confidence support both >=0.8, else use native DPT on this same pass. All memory pages stay native. The original legacy comparator forms new points from a warped depth if successful; only this comparator uses that behavior.",
+  "reader_rule": "For all new arms, ordinary LK/PnP 3D points, K and pose are rooted at last genuine DPT. A successful warped mandatory write emits geometry and updates exact native memory, leaves the 3D root alone. For relay only, the arriving RGB advances existing point IDs in 2D, with work accounted; no redetection from transported depths. A failed ordinary query executes the native model and reseats the true 3D anchor; genuine 3D age before an ordinary attempt is strictly below the A4/A8 cap. A successful ordinary match leaves memory, 3D points and native anchor unchanged.",
+  "sources": "Original prefix/write half policy is preserved by A4-direct-legacy. New A4-direct-half, A8-direct-half and the combined A8-relay-half use the same source/age rule; A8 direct+no half and A8 relay+no half isolate the 2D contribution. Prefix.legacy and true-root policy differences are disclosed.",
+  "prereg": "All conditions will be reported, including negative results and both baseline/strong component-relative ratios. The two subsets are different videos for the combined method; some individual components were previously studied on these sequences. All maps, F1 and timing are on short prefixes. No threshold retuning."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "b08_06-06_08-10_shared_state_dense_v1",
+  "blocks": 8,
+  "cuts": [
+    [
+      6,
+      6
+    ],
+    [
+      8,
+      10
+    ]
+  ],
+  "kind": "shared",
+  "method": "state_dense_v1",
+  "maps": [
+    "/root/autodl-tmp/outputs/lingbot2_training_free/maps/06_06_shared.pt",
+    "/root/autodl-tmp/outputs/lingbot_prune_correction/state_refit/dense.pt"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "version": "lingbot2-abot-shared-v1",
+  "datasets": {
+    "kitti": "00-10 full image_2 sequences, supplied cam0 GT convention unchanged",
+    "vbr": "7 processed_aligned full sequences; no interpolation",
+    "7scenes": "all seven scenes seq-01, full sequence; not official relocalization TestSplit"
+  },
+  "pose": "same scorer for both: one sequence Sim(3), translation ATE RMSE; adjacent-frame RPE translation RMSE metres and rotation RMSE degrees after same alignment",
+  "dense": {
+    "frames": "every 5th frame after ALL frames inferred",
+    "source_rgb_roi": "x=4:636:4, y=64:416:4 in original 640x480 pixels",
+    "correspondence": "nearest sample of each native local point map at same original RGB pixel centers",
+    "gt": "Kinect depth registered to RGB using ABot published extrinsics; RGB fx=fy=525,cx=320,cy=240; valid depth 0.001..10m; no prediction-confidence threshold",
+    "voxel_m": 0.0078125,
+    "main_alignment": "paired world-point Umeyama Sim(3), voxel centroids, rigid point-to-point ICP max20 iterations threshold0.1m, deterministic max100k fitting points",
+    "secondary_alignment": "pose-trajectory Sim(3) only, no independent geometry fitting",
+    "cd": "mean of mean prediction-to-GT and GT-to-prediction nearest-neighbour distances; unsquared metres",
+    "f1_thresholds_m": [
+      0.05,
+      0.25
+    ],
+    "f1_unit": "percent",
+    "notice": "shared sampled-ROI protocol; do not mix with old full-resolution dense scalar metrics",
+    "preview_only": "PNG uses shared GT 0.5%-99.5% bounds plus8% margin; metrics and PLY remain untrimmed"
+  },
+  "efficiency": {
+    "scope": "each sequence first min(N,512) inputs, first64 excluded; dataset macro FPS and pooled FPS both saved",
+    "branches": "all native geometry/pose/confidence heads ON, even for trajectory-only datasets",
+    "time": "CUDA synchronize, wall-clock streaming forward; inputs resident GPU and outputs stay on GPU; excludes disk IO, host transfers, exports, model loading and initial compile",
+    "memory": "max PyTorch allocated/reserved during measured forwards, includes weights/native state/CUDA graphs; not nvidia-smi total",
+    "warmup": "LingBot2 disposable native compile warmup then continuous sequence; both discard first64 in main pass",
+    "isolation": "one GPU worker at a time, GPU0 RTX PRO6000 Blackwell"
+  },
+  "native_settings": {
+    "abot": "original 36 blocks, 504x280, 12-frame history, BF16, FlashInfer and CUDA RoPE, no loop closure",
+    "lingbot2": "Base Streaming without GCR, 512x288, prefix8/window64, official Uniform320 based on COMPLETE sequence length; predicts every frame; compiled BF16 backbone and FP32 heads"
+  },
+  "comparison": "same images/GT/scoring/output coverage; native resolutions and memory policies differ by model and are disclosed, not a controlled architecture ablation",
+  "reuse": "ABot KITTI/VBR full raw poses reused only after GT/coverage verification; all metrics recalculated; old speed/memory not reused",
+  "artifacts": [
+    "raw/aligned/GT poses npy and standard TUM xyzw",
+    "PNG300dpi and SVG trajectories",
+    "RGB PLY point clouds in raw, trajectory-aligned and geometry-ICP frames",
+    "per-frame sampled local point/confidence npz",
+    "per-sequence JSON, summary CSV/JSON",
+    "logs, frame manifests, weights SHA256, source versions"
+  ]
+}

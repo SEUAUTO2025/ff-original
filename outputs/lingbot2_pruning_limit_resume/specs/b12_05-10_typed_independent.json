@@ -1,0 +1,15 @@
+{
+  "id": "b12_05-10_typed_independent",
+  "blocks": 12,
+  "cuts": [
+    [
+      5,
+      10
+    ]
+  ],
+  "kind": "typed",
+  "method": "independent",
+  "maps": [
+    "/root/autodl-tmp/outputs/lingbot2_training_free/maps/05_10_typed.pt"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "jobs": [
+    {
+      "split": "discovery",
+      "seq": "kitti/06",
+      "length": 128,
+      "modes": [
+        "age4",
+        "native_matched",
+        "skip",
+        "clock",
+        "special",
+        "specialmotion",
+        "echo",
+        "project",
+        "motion",
+        "landmarks"
+      ]
+    },
+    {
+      "split": "discovery",
+      "seq": "7scenes/stairs",
+      "length": 128,
+      "modes": [
+        "age4",
+        "native_matched",
+        "skip",
+        "clock",
+        "special",
+        "specialmotion",
+        "echo",
+        "project",
+        "motion",
+        "landmarks"
+      ]
+    },
+    {
+      "split": "discovery",
+      "seq": "vbr/ciampino_train1_processed_aligned",
+      "length": 128,
+      "modes": [
+        "age4",
+        "native_matched",
+        "skip",
+        "clock",
+        "special",
+        "specialmotion",
+        "echo",
+        "project",
+        "motion",
+        "landmarks"
+      ]
+    },
+    {
+      "split": "test",
+      "seq": "kitti/03",
+      "length": 256,
+      "modes": [
+        "age4",
+        "native_matched",
+        "skip",
+        "clock",
+        "special",
+        "specialmotion",
+        "echo",
+        "project",
+        "motion",
+        "landmarks"
+      ]
+    },
+    {
+      "split": "test",
+      "seq": "7scenes/office",
+      "length": 256,
+      "modes": [
+        "age4",
+        "native_matched",
+        "skip",
+        "clock",
+        "special",
+        "specialmotion",
+        "echo",
+        "project",
+        "motion",
+        "landmarks"
+      ]
+    },
+    {
+      "split": "test",
+      "seq": "vbr/colosseo_train0_processed_aligned",
+      "length": 256,
+      "modes": [
+        "age4",
+        "native_matched",
+        "skip",
+        "clock",
+        "special",
+        "specialmotion",
+        "echo",
+        "project",
+        "motion",
+        "landmarks"
+      ]
+    }
+  ],
+  "protocol": "All modes frozen and evaluated. Real RGB 512x288 in original full sequence Uniform320, unchanged matching in nonwrites; mandatory write on half post-prefix commits approximated. Controls preserve matching anchor updates. Native matched is an exact-write control whose displayed geometry still uses tracking on cheap frames. skip does not advance model history in cheap writes; others do. FPS includes all policy and state computations, excludes common decode/upload/export, independently synchronized; first 32 frames excluded."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scene": "office_Easy_P001",
+    "full_frames": 1395,
+    "selected_keys": 286,
+    "committed_before_last_target": 286,
+    "ordinary_probe_forwards": 64,
+    "targets_with_full_history": 24
+  },
+  {
+    "scene": "42445806",
+    "full_frames": 807,
+    "selected_keys": 275,
+    "committed_before_last_target": 274,
+    "ordinary_probe_forwards": 64,
+    "targets_with_full_history": 24
+  },
+  {
+    "scene": "47332400",
+    "full_frames": 1121,
+    "selected_keys": 287,
+    "committed_before_last_target": 286,
+    "ordinary_probe_forwards": 64,
+    "targets_with_full_history": 24
+  },
+  {
+    "scene": "office_Easy_P004",
+    "full_frames": 1582,
+    "selected_keys": 320,
+    "committed_before_last_target": 320,
+    "ordinary_probe_forwards": 64,
+    "targets_with_full_history": 25
+  },
+  {
+    "scene": "42897455",
+    "full_frames": 1748,
+    "selected_keys": 298,
+    "committed_before_last_target": 298,
+    "ordinary_probe_forwards": 64,
+    "targets_with_full_history": 25
+  },
+  {
+    "scene": "41048251",
+    "full_frames": 2110,
+    "selected_keys": 309,
+    "committed_before_last_target": 309,
+    "ordinary_probe_forwards": 64,
+    "targets_with_full_history": 25
+  }
+]

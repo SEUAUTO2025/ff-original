@@ -1,0 +1,30 @@
+{
+  "policies": [
+    "age4",
+    "native_matched",
+    "skip",
+    "clock",
+    "project",
+    "token",
+    "response",
+    "mixed",
+    "mass"
+  ],
+  "length": {
+    "development": 144,
+    "fresh": 256
+  },
+  "cases": {
+    "development": [
+      "kitti/06",
+      "7scenes/stairs"
+    ],
+    "fresh": [
+      "kitti/01",
+      "7scenes/heads",
+      "vbr/campus_train0_processed_aligned"
+    ]
+  },
+  "design": "Freeze architecture and controls before fitting. Equal number and schedule of planned cheap writes; different actual tracking failures recorded. All student modes use identical two shallow image-encoder blocks, two endpoint descriptors, geometric reprojection, per-layer/head linear value update and original full 512x288 input. Differ only in calibration objective. Every other post-prefix write uses the approximation on successful match. All predicted RGB, depth and state are from available frames; future native reads only used for offline calibration. Absolute FPS from synchronized native rollout, two mirrored repetitions on three disjoint prospective sequences, sharing input predecode/upload. Inspect both common and separately fit Sim3, RPE, RGB-D on heads.",
+  "mass_control": "Adds a frozen future-response objective weighted by the actual share of attention received by the surrogate page, all future images training-only. All four variants same features and budget."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "b14_01-01_05-10_typed_rollout_sparse_v1",
+  "blocks": 14,
+  "cuts": [
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      10
+    ]
+  ],
+  "kind": "typed",
+  "method": "rollout_sparse_v1"
+}

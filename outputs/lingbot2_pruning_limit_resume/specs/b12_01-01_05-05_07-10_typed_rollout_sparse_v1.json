@@ -1,0 +1,25 @@
+{
+  "id": "b12_01-01_05-05_07-10_typed_rollout_sparse_v1",
+  "blocks": 12,
+  "cuts": [
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      7,
+      10
+    ]
+  ],
+  "kind": "typed",
+  "method": "rollout_sparse_v1",
+  "maps": [
+    "/root/autodl-tmp/outputs/lingbot2_training_free/maps/01_01_typed.pt",
+    "/root/autodl-tmp/outputs/lingbot2_pruning_limit_resume/state_calibration/sparse/maps/01-01_05-05.pt",
+    "/root/autodl-tmp/outputs/lingbot2_pruning_limit_resume/state_calibration/sparse/maps/01-01_05-05_07-10.pt"
+  ]
+}

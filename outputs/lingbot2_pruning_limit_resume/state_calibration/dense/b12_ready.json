@@ -1,0 +1,28 @@
+{
+  "cuts": [
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      7,
+      10
+    ]
+  ],
+  "policy": "dense",
+  "maps": [
+    "/root/autodl-tmp/outputs/lingbot2_training_free/maps/01_01_typed.pt",
+    "/root/autodl-tmp/outputs/lingbot2_pruning_limit_resume/state_calibration/dense/maps/01-01_05-05.pt",
+    "/root/autodl-tmp/outputs/lingbot2_pruning_limit_resume/state_calibration/dense/maps/01-01_05-05_07-10.pt"
+  ],
+  "sha256": [
+    "07b8f87ed7ea05253f09141d9f58c5420d48d4f574181de5168118ac83d5e9b1",
+    "990b2713c90a8f2325bd3e4d9346cd8a9b94823ff2c3b12c06cd91ef7b48676b",
+    "1b4a9c45dadbd1f20df3dc3a6aa0a4c27279afe864c29e602038ec7f30b7114f"
+  ],
+  "targets": 192
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "original_protocol": "/root/autodl-tmp/outputs/lingbot_prune_correction/state_refit/protocol.json",
+  "original_sha256": "bb99aaee7afa710f7bcfb36ca53bd813c7fcdaabfc0eb9c2d04d21aea382a4d0",
+  "checkpoint_sha256": "d3ae62a09d3caaeb0947c4372f6fb23a4c0e85304867fa9702948ba030310e27",
+  "layouts": {
+    "18": [
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        14
+      ]
+    ]
+  },
+  "schedules": {
+    "dense": 1,
+    "sparse": 4
+  },
+  "target_frames": 192,
+  "sampled_tokens": "5 special + 64 uniformly spaced patch positions",
+  "ridge": 0.03,
+  "weighting": "equal scenes; separate special and patch regression",
+  "first_gap": "original typed prior frozen",
+  "later_gaps": "student entry after all earlier calibrated gaps versus native teacher exit at the same frame and commit schedule"
+}

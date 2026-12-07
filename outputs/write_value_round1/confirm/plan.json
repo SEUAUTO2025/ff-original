@@ -1,0 +1,7 @@
+{
+ "scenes":["kitti/02","vbr/campus_train1_processed_aligned","7scenes/redkitchen"],
+ "frames":768,
+ "first":["4-stock","8-stock","8-scalar_0.5","8-geo","8-velocity","8-pnp_only","8-photo_half","8-photo_directional","8-photo_swapped"],
+ "repeat":["4-stock","8-stock","8-scalar_0.5","8-pnp_only","8-photo_directional"],
+ "design":"Frozen after the 512-frame discovery tests, before live evaluation on these three prefixes. Native original Uniform320 writes. Compare an 8-frame raw maximum reference age with full-quality geometric reanchor, one native-seeded image-only sparse reprojection correction (no dense splat) and controls for equal costs, including reversed directions. Whole reconstruction pipeline, decoded input preloaded on GPU, first 32 frames omitted from timings. Stereo/ground truth never used for decisions. Three new acquisition videos for these live policy results; same-start prefixes as named, one 768 raw frame sequence each, no complete-dataset claims."
+}

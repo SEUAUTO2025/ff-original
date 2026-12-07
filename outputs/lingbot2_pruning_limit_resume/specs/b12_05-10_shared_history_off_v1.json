@@ -1,0 +1,21 @@
+{
+  "id": "b12_05-10_shared_history_off_v1",
+  "blocks": 12,
+  "cuts": [
+    [
+      5,
+      10
+    ]
+  ],
+  "kind": "shared",
+  "method": "history_off_v1",
+  "maps": [
+    "/root/autodl-tmp/outputs/lingbot2_training_free/maps/05_10_shared.pt"
+  ],
+  "history_correction": {
+    "mode": "off",
+    "stage": 10,
+    "weights": "/root/autodl-tmp/outputs/lingbot_prune_streaming/history/map.pt",
+    "sha256": "d6e41c2e1614890ebbc5abaa9b7c97a1837fb139f6197c5c22178ac614925bb3"
+  }
+}
