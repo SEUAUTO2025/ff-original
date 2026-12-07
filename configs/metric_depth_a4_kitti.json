@@ -1,0 +1,79 @@
+{
+  "dataset_root": "/root/autodl-tmp/datasets/kitti_odometry/dataset",
+  "device": "cuda",
+  "sequences": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "policy": {
+    "anchor_age": 4,
+    "min_track_ratio": 0.5,
+    "min_coverage": 0.0,
+    "max_corners": 600,
+    "max_depth": 200.0
+  },
+  "save_depth": false,
+  "models": {
+    "depthpro2_l": {
+      "kind": "depthpro2",
+      "checkpoint": "/root/autodl-tmp/ff-original-weights/depthpro2-l.pt",
+      "python_paths": [
+        "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+      ],
+      "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+      "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output",
+      "checkpoint_url": "https://ml-site.cdn-apple.com/models/depth-pro-2/depthpro2-l-tegstu7fim.pt"
+    },
+    "moge2_vitl": {
+      "kind": "moge",
+      "version": "v2",
+      "resolution_level": 9,
+      "checkpoint": "/root/autodl-tmp/ff-original-weights/moge2-vitl.pt",
+      "python_paths": [
+        "/root/autodl-tmp/ff-original-deps/MoGe"
+      ],
+      "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+      "native_geometry": "official adaptive encoder patch grid; output restored to input resolution",
+      "checkpoint_repository": "Ruicheng/moge-2-vitl",
+      "checkpoint_revision": "39c4d5e957afe587e04eec59dc2bcc3be5ecd968",
+      "checkpoint_filename": "model.pt"
+    },
+    "moge3_vitl": {
+      "kind": "moge",
+      "version": "v3",
+      "resolution_level": 9,
+      "refine_steps": 3,
+      "checkpoint": "/root/autodl-tmp/ff-original-weights/moge3-vitl.pt",
+      "python_paths": [
+        "/root/autodl-tmp/ff-original-deps/MoGe"
+      ],
+      "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+      "native_geometry": "official adaptive encoder patch grid and sparse refinement; output restored to input resolution",
+      "checkpoint_repository": "Ruicheng/moge-3-vitl",
+      "checkpoint_revision": "184008f877d7ad1ad4c2cd2182a9bd1f63d0e5be",
+      "checkpoint_filename": "model.pt"
+    },
+    "da3metric_large": {
+      "kind": "da3metric",
+      "process_res": 504,
+      "checkpoint": "/root/autodl-tmp/ff-original-weights/da3metric-large.safetensors",
+      "python_paths": [
+        "/root/autodl-tmp/ff-original-deps/Depth-Anything-3/src"
+      ],
+      "upstream_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "native_geometry": "official upper_bound_resize 504, patch14; transformed dataset K; canonical depth times mean focal / 300",
+      "checkpoint_repository": "depth-anything/DA3METRIC-LARGE",
+      "checkpoint_revision": "4010e39f3634a45bc60553321fb49fb760bd594e",
+      "checkpoint_filename": "model.safetensors"
+    }
+  }
+}

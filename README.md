@@ -1,5 +1,7 @@
 # LingBot-Map-v2 实验实现
 
+本分支新增了使用单目度量深度模型的 A4 LK/PnP 接力实验，入口、配置与评测协议见 [METRIC_DEPTH_A4.md](METRIC_DEPTH_A4.md)。原始源码快照保存在 `original` 分支；下面保留原说明。
+
 这份代码与单独传输的《LingBot-Map-v2 加速实验总结》配套。模型使用本机实际运行的工作树，其中包含发布版本 ad8112c 之后的本地选帧改动。每份文件的 SHA-256 见 SHA256SUMS。
 
 | 要找的实现 | 入口 |

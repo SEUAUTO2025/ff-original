@@ -1,0 +1,18 @@
+# Tested inference environment: Python 3.12, torch 2.8.0+cu128,
+# torchvision 0.23.0+cu128. Install matching CUDA wheels separately.
+numpy==2.3.2
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+timm==1.0.31
+huggingface-hub==2.6.0
+safetensors==0.8.0
+einops==0.8.2
+omegaconf==2.4.0
+addict==2.4.0
+Pillow==13.0.0
+pillow-heif==1.9.0
+trimesh==5.2.2
+av==19.0.2
+imageio==2.38.2
+# Additional MoGe packages are installed from the pinned official revisions
+# listed in METRIC_DEPTH_A4.md; model sources are selected through python_paths.
