@@ -1,0 +1,7 @@
+/metric_relay/** text eol=lf
+/dashboard/** text eol=lf
+/configs/** text eol=lf
+/results/** text eol=lf
+/README.md text eol=lf
+/METRIC_DEPTH_A4.md text eol=lf
+/requirements.metric.txt text eol=lf
