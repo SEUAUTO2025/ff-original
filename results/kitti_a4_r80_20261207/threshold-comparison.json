@@ -1,0 +1,1862 @@
+{
+  "protocol": "Full KITTI 00-10 attempts, native model preprocessing; only min_track_ratio changed 0.5 -> 0.8; Sim(3) whole-sequence alignment; sequence macro RMSE",
+  "common_r80_successful_sequences": [
+    "00",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "common_r50_r80_successful_sequences": [
+    "00",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "models": {
+    "depthpro2_l": {
+      "state": "failed",
+      "runs": {
+        "r50": {
+          "run_key": "metric-a4-depthpro2_l-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 206,
+              "total_frames": 1101,
+              "reason": "frame 206: fresh-depth reverse PnP failed (270 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 276,
+              "total_frames": 4661,
+              "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 10.705544845613844,
+            "rpe_translation_m": 0.12237842224858257,
+            "rpe_rotation_deg": 0.10686717819459773
+          },
+          "common_depth_calls": 5055,
+          "common_frames": 17439
+        },
+        "r80": {
+          "run_key": "metric-a4-r80-depthpro2_l-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 205,
+              "total_frames": 1101,
+              "reason": "frame 205: fresh-depth reverse PnP failed (285 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 276,
+              "total_frames": 4661,
+              "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 13.270127649045856,
+            "rpe_translation_m": 0.09354172799255908,
+            "rpe_rotation_deg": 0.08888591160170385
+          },
+          "common_depth_calls": 10971,
+          "common_frames": 17439
+        }
+      }
+    },
+    "moge2_vitl": {
+      "state": "failed",
+      "runs": {
+        "r50": {
+          "run_key": "metric-a4-moge2_vitl-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 207,
+              "total_frames": 1101,
+              "reason": "frame 207: fresh-depth reverse PnP failed (255 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 276,
+              "total_frames": 4661,
+              "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 11.2207590536518,
+            "rpe_translation_m": 0.1134173570381582,
+            "rpe_rotation_deg": 0.10253915407839072
+          },
+          "common_depth_calls": 5037,
+          "common_frames": 17439
+        },
+        "r80": {
+          "run_key": "metric-a4-r80-moge2_vitl-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 204,
+              "total_frames": 1101,
+              "reason": "frame 204: fresh-depth reverse PnP failed (349 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 276,
+              "total_frames": 4661,
+              "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 14.706046534661343,
+            "rpe_translation_m": 0.08936206881834571,
+            "rpe_rotation_deg": 0.08771921708604481
+          },
+          "common_depth_calls": 10950,
+          "common_frames": 17439
+        }
+      }
+    },
+    "moge3_vitl": {
+      "state": "failed",
+      "runs": {
+        "r50": {
+          "run_key": "metric-a4-moge3_vitl-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 201,
+              "total_frames": 1101,
+              "reason": "frame 201: fresh-depth reverse PnP failed (426 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 276,
+              "total_frames": 4661,
+              "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 11.059717986963891,
+            "rpe_translation_m": 0.11390042976706989,
+            "rpe_rotation_deg": 0.1016065274632953
+          },
+          "common_depth_calls": 5033,
+          "common_frames": 17439
+        },
+        "r80": {
+          "run_key": "metric-a4-r80-moge3_vitl-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 201,
+              "total_frames": 1101,
+              "reason": "frame 201: fresh-depth reverse PnP failed (426 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 276,
+              "total_frames": 4661,
+              "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 13.460066961669689,
+            "rpe_translation_m": 0.08688213836455419,
+            "rpe_rotation_deg": 0.08485414150623417
+          },
+          "common_depth_calls": 10932,
+          "common_frames": 17439
+        }
+      }
+    },
+    "da3metric_large": {
+      "state": "failed",
+      "runs": {
+        "r50": {
+          "run_key": "metric-a4-da3metric_large-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 1063,
+              "total_frames": 1101,
+              "reason": "frame 1063: fresh-depth reverse PnP failed (58 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 264,
+              "total_frames": 4661,
+              "reason": "frame 264: fresh-depth reverse PnP failed (430 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 13.923834689295642,
+            "rpe_translation_m": 0.14147151649550946,
+            "rpe_rotation_deg": 0.14156007926122358
+          },
+          "common_depth_calls": 4582,
+          "common_frames": 17439
+        },
+        "r80": {
+          "run_key": "metric-a4-r80-da3metric_large-20261207-001",
+          "successful_sequences": [
+            "00",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "failures": [
+            {
+              "sequence": "01",
+              "completed_frames": 1063,
+              "total_frames": 1101,
+              "reason": "frame 1063: fresh-depth reverse PnP failed (58 matches); no fabricated pose"
+            },
+            {
+              "sequence": "02",
+              "completed_frames": 264,
+              "total_frames": 4661,
+              "reason": "frame 264: fresh-depth reverse PnP failed (430 matches); no fabricated pose"
+            }
+          ],
+          "common_metrics": {
+            "ate_m": 19.058510022158103,
+            "rpe_translation_m": 0.1010854061772908,
+            "rpe_rotation_deg": 0.11216201997546632
+          },
+          "common_depth_calls": 10547,
+          "common_frames": 17439
+        }
+      }
+    }
+  },
+  "per_sequence": [
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 25.236487790873106,
+      "rpe_translation_m": 0.09955545396150013,
+      "rpe_rotation_deg": 0.1446064589766271,
+      "alignment_scale": 1.0341848408574383,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 1308,
+      "actions": {
+        "initial": 1,
+        "relay": 3233,
+        "anchor_age": 931,
+        "anchor_low_match": 362,
+        "anchor_pnp_failure": 14
+      },
+      "processed_shape": [
+        376,
+        1241
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 3.6596175426753734,
+      "rpe_translation_m": 0.0858151460539666,
+      "rpe_rotation_deg": 0.09197740684670264,
+      "alignment_scale": 1.0519741074689222,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 205,
+      "actions": {
+        "initial": 1,
+        "relay": 596,
+        "anchor_age": 191,
+        "anchor_low_match": 13
+      },
+      "processed_shape": [
+        375,
+        1242
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 1.285567188895918,
+      "rpe_translation_m": 0.18406621306360896,
+      "rpe_rotation_deg": 0.09958694320066676,
+      "alignment_scale": 0.9909459788659253,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 69,
+      "actions": {
+        "initial": 1,
+        "relay": 202,
+        "anchor_age": 66,
+        "anchor_low_match": 1,
+        "anchor_pnp_failure": 1
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 7.910478587126077,
+      "rpe_translation_m": 0.09796360621711221,
+      "rpe_rotation_deg": 0.08950655961767906,
+      "alignment_scale": 0.9646234057958396,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 769,
+      "actions": {
+        "initial": 1,
+        "relay": 1992,
+        "anchor_age": 608,
+        "anchor_low_match": 160
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 16.5779106014508,
+      "rpe_translation_m": 0.1526569272377196,
+      "rpe_rotation_deg": 0.09738483736824469,
+      "alignment_scale": 0.9975018876411715,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 300,
+      "actions": {
+        "initial": 1,
+        "relay": 801,
+        "anchor_age": 230,
+        "anchor_low_match": 60,
+        "anchor_pnp_failure": 9
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 4.581865383444708,
+      "rpe_translation_m": 0.07626849594837254,
+      "rpe_rotation_deg": 0.08946351703283917,
+      "alignment_scale": 1.0227008237713664,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 286,
+      "actions": {
+        "initial": 1,
+        "relay": 815,
+        "anchor_age": 254,
+        "anchor_low_match": 31
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 22.181820958075974,
+      "rpe_translation_m": 0.1026671582278644,
+      "rpe_rotation_deg": 0.08811021807934422,
+      "alignment_scale": 0.9866322514544276,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 1242,
+      "actions": {
+        "initial": 1,
+        "relay": 2829,
+        "anchor_age": 824,
+        "anchor_low_match": 416,
+        "anchor_pnp_failure": 1
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 6.7470900137790055,
+      "rpe_translation_m": 0.18264553790963126,
+      "rpe_rotation_deg": 0.14679376813652117,
+      "alignment_scale": 0.9946149589736915,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 499,
+      "actions": {
+        "initial": 1,
+        "relay": 1092,
+        "anchor_age": 287,
+        "anchor_low_match": 183,
+        "anchor_pnp_failure": 28
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r50",
+      "ate_m": 8.169065544203633,
+      "rpe_translation_m": 0.11976726161746744,
+      "rpe_rotation_deg": 0.11437489449275498,
+      "alignment_scale": 0.9810492567934753,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 377,
+      "actions": {
+        "initial": 1,
+        "relay": 824,
+        "anchor_age": 226,
+        "anchor_low_match": 145,
+        "anchor_pnp_failure": 5
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 29.37930469903588,
+      "rpe_translation_m": 0.07943046094232147,
+      "rpe_rotation_deg": 0.13507649072742411,
+      "alignment_scale": 1.02269631595428,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 2970,
+      "actions": {
+        "initial": 1,
+        "relay": 1571,
+        "anchor_low_match": 2780,
+        "anchor_age": 189
+      },
+      "processed_shape": [
+        376,
+        1241
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 3.4087494031502557,
+      "rpe_translation_m": 0.0693947599496164,
+      "rpe_rotation_deg": 0.08362771237951581,
+      "alignment_scale": 1.0396902556607674,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 356,
+      "actions": {
+        "initial": 1,
+        "relay": 445,
+        "anchor_low_match": 291,
+        "anchor_age": 64
+      },
+      "processed_shape": [
+        375,
+        1242
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 1.1186133681896522,
+      "rpe_translation_m": 0.13423275066567528,
+      "rpe_rotation_deg": 0.07033446597730415,
+      "alignment_scale": 0.9841135565725125,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 141,
+      "actions": {
+        "initial": 1,
+        "relay": 130,
+        "anchor_low_match": 136,
+        "anchor_age": 4
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 9.786497379816195,
+      "rpe_translation_m": 0.07309364015369706,
+      "rpe_rotation_deg": 0.07697838851618859,
+      "alignment_scale": 0.9476758283088188,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 1681,
+      "actions": {
+        "initial": 1,
+        "relay": 1080,
+        "anchor_age": 147,
+        "anchor_low_match": 1533
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 20.64813668402248,
+      "rpe_translation_m": 0.0995172197145615,
+      "rpe_rotation_deg": 0.07421094530380218,
+      "alignment_scale": 0.9750988804179056,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 730,
+      "actions": {
+        "initial": 1,
+        "anchor_low_match": 708,
+        "relay": 371,
+        "anchor_age": 21
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 6.577006792331185,
+      "rpe_translation_m": 0.06337719921947783,
+      "rpe_rotation_deg": 0.0694065723137018,
+      "alignment_scale": 1.0148603509208443,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 619,
+      "actions": {
+        "initial": 1,
+        "relay": 482,
+        "anchor_age": 82,
+        "anchor_low_match": 536
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 28.005246766941433,
+      "rpe_translation_m": 0.08827401308277147,
+      "rpe_rotation_deg": 0.07865379991267935,
+      "alignment_scale": 0.9911698463195638,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 2556,
+      "actions": {
+        "initial": 1,
+        "relay": 1515,
+        "anchor_low_match": 2349,
+        "anchor_age": 206
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 13.161045381490647,
+      "rpe_translation_m": 0.1521825725257056,
+      "rpe_rotation_deg": 0.12395578392371956,
+      "alignment_scale": 0.9897645903239559,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 1095,
+      "actions": {
+        "initial": 1,
+        "relay": 496,
+        "anchor_low_match": 1048,
+        "anchor_age": 39,
+        "anchor_pnp_failure": 7
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "depthpro2_l",
+      "threshold": "r80",
+      "ate_m": 7.346548366434984,
+      "rpe_translation_m": 0.08237293567920523,
+      "rpe_rotation_deg": 0.08772904536099915,
+      "alignment_scale": 0.978387346885153,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 823,
+      "actions": {
+        "initial": 1,
+        "relay": 378,
+        "anchor_age": 47,
+        "anchor_low_match": 775
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 17.252998207635468,
+      "rpe_translation_m": 0.08528932692199007,
+      "rpe_rotation_deg": 0.1339064208907659,
+      "alignment_scale": 1.1313132703924937,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 1307,
+      "actions": {
+        "initial": 1,
+        "relay": 3234,
+        "anchor_age": 935,
+        "anchor_low_match": 360,
+        "anchor_pnp_failure": 11
+      },
+      "processed_shape": [
+        376,
+        1241
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 3.443778500786148,
+      "rpe_translation_m": 0.09474710075232719,
+      "rpe_rotation_deg": 0.09573344408572018,
+      "alignment_scale": 1.1679116204423996,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 205,
+      "actions": {
+        "initial": 1,
+        "relay": 596,
+        "anchor_age": 192,
+        "anchor_low_match": 12
+      },
+      "processed_shape": [
+        375,
+        1242
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 2.1562458999957013,
+      "rpe_translation_m": 0.17841337189895104,
+      "rpe_rotation_deg": 0.08842218569621081,
+      "alignment_scale": 1.211131628643063,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 69,
+      "actions": {
+        "initial": 1,
+        "relay": 202,
+        "anchor_age": 66,
+        "anchor_low_match": 2
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 13.847208485371112,
+      "rpe_translation_m": 0.08843859425004309,
+      "rpe_rotation_deg": 0.085556967178443,
+      "alignment_scale": 1.1097705251905978,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 768,
+      "actions": {
+        "initial": 1,
+        "relay": 1993,
+        "anchor_age": 605,
+        "anchor_low_match": 161,
+        "anchor_pnp_failure": 1
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 14.117213779444711,
+      "rpe_translation_m": 0.11621035932974902,
+      "rpe_rotation_deg": 0.08020158920476643,
+      "alignment_scale": 1.1818619779945836,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 295,
+      "actions": {
+        "initial": 1,
+        "relay": 806,
+        "anchor_age": 240,
+        "anchor_low_match": 54
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 6.750547959290156,
+      "rpe_translation_m": 0.07370595496706858,
+      "rpe_rotation_deg": 0.07782608379470865,
+      "alignment_scale": 1.116347450179749,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 286,
+      "actions": {
+        "initial": 1,
+        "relay": 815,
+        "anchor_age": 254,
+        "anchor_low_match": 31
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 28.96899825325779,
+      "rpe_translation_m": 0.11180668637589124,
+      "rpe_rotation_deg": 0.09318440151792254,
+      "alignment_scale": 1.1095493811720087,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 1237,
+      "actions": {
+        "initial": 1,
+        "relay": 2834,
+        "anchor_age": 827,
+        "anchor_low_match": 409
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 10.19982216062085,
+      "rpe_translation_m": 0.16933118325562055,
+      "rpe_rotation_deg": 0.16738595498453346,
+      "alignment_scale": 1.1157124393090287,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 493,
+      "actions": {
+        "initial": 1,
+        "relay": 1098,
+        "anchor_age": 302,
+        "anchor_low_match": 182,
+        "anchor_pnp_failure": 8
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r50",
+      "ate_m": 4.250018236464273,
+      "rpe_translation_m": 0.10281363559178311,
+      "rpe_rotation_deg": 0.10063533935244554,
+      "alignment_scale": 1.1004667247099809,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 377,
+      "actions": {
+        "initial": 1,
+        "relay": 824,
+        "anchor_age": 228,
+        "anchor_low_match": 147,
+        "anchor_pnp_failure": 1
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 24.533517840603665,
+      "rpe_translation_m": 0.06839166544620726,
+      "rpe_rotation_deg": 0.12594769396531802,
+      "alignment_scale": 1.1070395303957983,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 2977,
+      "actions": {
+        "initial": 1,
+        "relay": 1564,
+        "anchor_low_match": 2786,
+        "anchor_age": 190
+      },
+      "processed_shape": [
+        376,
+        1241
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 4.3493541675785865,
+      "rpe_translation_m": 0.07659490080411528,
+      "rpe_rotation_deg": 0.0820782853366918,
+      "alignment_scale": 1.152930236130641,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 356,
+      "actions": {
+        "initial": 1,
+        "relay": 445,
+        "anchor_low_match": 291,
+        "anchor_age": 64
+      },
+      "processed_shape": [
+        375,
+        1242
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 1.71609625525807,
+      "rpe_translation_m": 0.13043507133489304,
+      "rpe_rotation_deg": 0.0713502698400699,
+      "alignment_scale": 1.2056958451209043,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 139,
+      "actions": {
+        "initial": 1,
+        "relay": 132,
+        "anchor_low_match": 133,
+        "anchor_age": 5
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 22.79045569289741,
+      "rpe_translation_m": 0.07655752739461222,
+      "rpe_rotation_deg": 0.07662493808497624,
+      "alignment_scale": 1.0643331255873996,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 1680,
+      "actions": {
+        "initial": 1,
+        "relay": 1081,
+        "anchor_age": 146,
+        "anchor_low_match": 1533
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 21.236475686400333,
+      "rpe_translation_m": 0.08669338332857121,
+      "rpe_rotation_deg": 0.0683634295474615,
+      "alignment_scale": 1.165664488267798,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 724,
+      "actions": {
+        "initial": 1,
+        "anchor_low_match": 702,
+        "relay": 377,
+        "anchor_age": 21
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 5.678605749407204,
+      "rpe_translation_m": 0.059917589286872616,
+      "rpe_rotation_deg": 0.06671728178046743,
+      "alignment_scale": 1.1015013432625878,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 619,
+      "actions": {
+        "initial": 1,
+        "relay": 482,
+        "anchor_age": 82,
+        "anchor_low_match": 536
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 34.318122647787064,
+      "rpe_translation_m": 0.08934621473168393,
+      "rpe_rotation_deg": 0.0810619375560243,
+      "alignment_scale": 1.0891681384286445,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 2543,
+      "actions": {
+        "initial": 1,
+        "relay": 1528,
+        "anchor_low_match": 2333,
+        "anchor_age": 209
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 11.105081230456037,
+      "rpe_translation_m": 0.14237794433831052,
+      "rpe_rotation_deg": 0.13336670760760197,
+      "alignment_scale": 1.1093665663034344,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 1086,
+      "actions": {
+        "initial": 1,
+        "relay": 505,
+        "anchor_low_match": 1039,
+        "anchor_age": 43,
+        "anchor_pnp_failure": 3
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge2_vitl",
+      "threshold": "r80",
+      "ate_m": 6.626709541563701,
+      "rpe_translation_m": 0.07394432269984538,
+      "rpe_rotation_deg": 0.08396241005579216,
+      "alignment_scale": 1.079636311705017,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 826,
+      "actions": {
+        "initial": 1,
+        "relay": 375,
+        "anchor_age": 47,
+        "anchor_low_match": 778
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 23.988600410904446,
+      "rpe_translation_m": 0.0876043192878322,
+      "rpe_rotation_deg": 0.140825658781279,
+      "alignment_scale": 1.2040192668262963,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 1307,
+      "actions": {
+        "initial": 1,
+        "relay": 3234,
+        "anchor_age": 937,
+        "anchor_low_match": 354,
+        "anchor_pnp_failure": 15
+      },
+      "processed_shape": [
+        376,
+        1241
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 3.1764762530824737,
+      "rpe_translation_m": 0.09524882422658892,
+      "rpe_rotation_deg": 0.0982221130333042,
+      "alignment_scale": 1.1801146959051565,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 205,
+      "actions": {
+        "initial": 1,
+        "relay": 596,
+        "anchor_age": 192,
+        "anchor_low_match": 12
+      },
+      "processed_shape": [
+        375,
+        1242
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 2.071887577636717,
+      "rpe_translation_m": 0.1764522702411839,
+      "rpe_rotation_deg": 0.09288391679207093,
+      "alignment_scale": 1.2718252646653947,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 69,
+      "actions": {
+        "initial": 1,
+        "relay": 202,
+        "anchor_age": 66,
+        "anchor_low_match": 2
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 13.452566289602997,
+      "rpe_translation_m": 0.08957265124049513,
+      "rpe_rotation_deg": 0.08836075686933054,
+      "alignment_scale": 1.165457803075998,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 769,
+      "actions": {
+        "initial": 1,
+        "relay": 1992,
+        "anchor_age": 606,
+        "anchor_low_match": 160,
+        "anchor_pnp_failure": 2
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 14.035482244248607,
+      "rpe_translation_m": 0.12424736010900814,
+      "rpe_rotation_deg": 0.0831461576361322,
+      "alignment_scale": 1.2775951337157623,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 294,
+      "actions": {
+        "initial": 1,
+        "relay": 807,
+        "anchor_age": 241,
+        "anchor_low_match": 52
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 6.319982720603996,
+      "rpe_translation_m": 0.0797844597131936,
+      "rpe_rotation_deg": 0.0843974911383437,
+      "alignment_scale": 1.1878295126705802,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 286,
+      "actions": {
+        "initial": 1,
+        "relay": 815,
+        "anchor_age": 254,
+        "anchor_low_match": 31
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 21.836569938062194,
+      "rpe_translation_m": 0.1137233610223948,
+      "rpe_rotation_deg": 0.09662601593697023,
+      "alignment_scale": 1.1835899535993448,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 1234,
+      "actions": {
+        "initial": 1,
+        "relay": 2837,
+        "anchor_age": 834,
+        "anchor_low_match": 399
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 11.131392957277436,
+      "rpe_translation_m": 0.17042783362172761,
+      "rpe_rotation_deg": 0.13199196882587472,
+      "alignment_scale": 1.150046037212659,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 493,
+      "actions": {
+        "initial": 1,
+        "relay": 1098,
+        "anchor_age": 303,
+        "anchor_low_match": 183,
+        "anchor_pnp_failure": 6
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r50",
+      "ate_m": 3.5245034912561537,
+      "rpe_translation_m": 0.08804278844120468,
+      "rpe_rotation_deg": 0.0980046681563523,
+      "alignment_scale": 1.1052563945152214,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 376,
+      "actions": {
+        "initial": 1,
+        "relay": 825,
+        "anchor_age": 230,
+        "anchor_low_match": 142,
+        "anchor_pnp_failure": 3
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 29.684991338230365,
+      "rpe_translation_m": 0.06983745463808964,
+      "rpe_rotation_deg": 0.13127312346581044,
+      "alignment_scale": 1.1796978465514756,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 2974,
+      "actions": {
+        "initial": 1,
+        "relay": 1567,
+        "anchor_low_match": 2783,
+        "anchor_age": 190
+      },
+      "processed_shape": [
+        376,
+        1241
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 3.4893266807320615,
+      "rpe_translation_m": 0.07722260754540404,
+      "rpe_rotation_deg": 0.08672112589746453,
+      "alignment_scale": 1.1653255603024228,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 358,
+      "actions": {
+        "initial": 1,
+        "relay": 443,
+        "anchor_low_match": 295,
+        "anchor_age": 62
+      },
+      "processed_shape": [
+        375,
+        1242
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 2.2549329098230664,
+      "rpe_translation_m": 0.1335603178526331,
+      "rpe_rotation_deg": 0.07028475928016381,
+      "alignment_scale": 1.2536605129657914,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 139,
+      "actions": {
+        "initial": 1,
+        "relay": 132,
+        "anchor_low_match": 133,
+        "anchor_age": 5
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 19.098787409937035,
+      "rpe_translation_m": 0.07290002550204452,
+      "rpe_rotation_deg": 0.07397216015788584,
+      "alignment_scale": 1.1327590543893389,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 1671,
+      "actions": {
+        "initial": 1,
+        "relay": 1090,
+        "anchor_age": 149,
+        "anchor_low_match": 1521
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 20.935938012501076,
+      "rpe_translation_m": 0.087117361293025,
+      "rpe_rotation_deg": 0.06967500937535308,
+      "alignment_scale": 1.2556742657054234,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 720,
+      "actions": {
+        "initial": 1,
+        "anchor_low_match": 697,
+        "relay": 381,
+        "anchor_age": 22
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 5.010544203860091,
+      "rpe_translation_m": 0.055944892395745106,
+      "rpe_rotation_deg": 0.06769349029415421,
+      "alignment_scale": 1.1631273397687152,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 619,
+      "actions": {
+        "initial": 1,
+        "relay": 482,
+        "anchor_age": 82,
+        "anchor_low_match": 536
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 23.26464183840791,
+      "rpe_translation_m": 0.08593917808159322,
+      "rpe_rotation_deg": 0.07894093567843649,
+      "alignment_scale": 1.1693416066804474,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 2545,
+      "actions": {
+        "initial": 1,
+        "relay": 1526,
+        "anchor_low_match": 2333,
+        "anchor_age": 211
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 12.205806834430078,
+      "rpe_translation_m": 0.134399255188377,
+      "rpe_rotation_deg": 0.10043083392846688,
+      "alignment_scale": 1.1428196985456307,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 1080,
+      "actions": {
+        "initial": 1,
+        "relay": 511,
+        "anchor_low_match": 1030,
+        "anchor_age": 44,
+        "anchor_pnp_failure": 5
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "moge3_vitl",
+      "threshold": "r80",
+      "ate_m": 5.195633427105524,
+      "rpe_translation_m": 0.06501815278407608,
+      "rpe_rotation_deg": 0.0846958354783723,
+      "alignment_scale": 1.0996809190252863,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 826,
+      "actions": {
+        "initial": 1,
+        "relay": 375,
+        "anchor_age": 48,
+        "anchor_low_match": 777
+      },
+      "processed_shape": [
+        370,
+        1226
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 31.639181389396203,
+      "rpe_translation_m": 0.10697956601527636,
+      "rpe_rotation_deg": 0.16304269538311547,
+      "alignment_scale": 1.1009797726159805,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 1185,
+      "actions": {
+        "initial": 1,
+        "relay": 3356,
+        "anchor_age": 1017,
+        "anchor_low_match": 164,
+        "anchor_pnp_failure": 3
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 6.392157771535668,
+      "rpe_translation_m": 0.11198542643098308,
+      "rpe_rotation_deg": 0.12473587572031183,
+      "alignment_scale": 1.1233581871449594,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 201,
+      "actions": {
+        "initial": 1,
+        "relay": 600,
+        "anchor_age": 200
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 2.5912874383758804,
+      "rpe_translation_m": 0.23624196056815208,
+      "rpe_rotation_deg": 0.14861320887831675,
+      "alignment_scale": 1.0894974081419402,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 69,
+      "actions": {
+        "initial": 1,
+        "relay": 202,
+        "anchor_age": 65,
+        "anchor_low_match": 3
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 11.96675283702025,
+      "rpe_translation_m": 0.1113249694875269,
+      "rpe_rotation_deg": 0.12742129966697652,
+      "alignment_scale": 1.0586208620750215,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 715,
+      "actions": {
+        "initial": 1,
+        "relay": 2046,
+        "anchor_age": 632,
+        "anchor_low_match": 82
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 21.390729859314128,
+      "rpe_translation_m": 0.19281163113534708,
+      "rpe_rotation_deg": 0.14433144615357285,
+      "alignment_scale": 1.1161777165533942,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 285,
+      "actions": {
+        "initial": 1,
+        "relay": 816,
+        "anchor_age": 252,
+        "anchor_low_match": 31,
+        "anchor_pnp_failure": 1
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 4.453233262788318,
+      "rpe_translation_m": 0.08434330633328956,
+      "rpe_rotation_deg": 0.10889991993255321,
+      "alignment_scale": 1.0924745284027209,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 283,
+      "actions": {
+        "initial": 1,
+        "relay": 818,
+        "anchor_age": 256,
+        "anchor_low_match": 26
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 22.232414522553274,
+      "rpe_translation_m": 0.12131311667829783,
+      "rpe_rotation_deg": 0.1292593319044356,
+      "alignment_scale": 1.058746398814927,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 1074,
+      "actions": {
+        "initial": 1,
+        "relay": 2997,
+        "anchor_age": 902,
+        "anchor_low_match": 171
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 15.28579721627517,
+      "rpe_translation_m": 0.18616701103195396,
+      "rpe_rotation_deg": 0.17112289778879625,
+      "alignment_scale": 1.1100148534889518,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 435,
+      "actions": {
+        "initial": 1,
+        "relay": 1156,
+        "anchor_age": 325,
+        "anchor_low_match": 106,
+        "anchor_pnp_failure": 3
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r50",
+      "ate_m": 9.362957906401892,
+      "rpe_translation_m": 0.12207666077875834,
+      "rpe_rotation_deg": 0.15661403792293363,
+      "alignment_scale": 1.1098767866286035,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 335,
+      "actions": {
+        "initial": 1,
+        "relay": 866,
+        "anchor_age": 244,
+        "anchor_low_match": 89,
+        "anchor_pnp_failure": 1
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 35.86217268909272,
+      "rpe_translation_m": 0.07888976914171615,
+      "rpe_rotation_deg": 0.14355065869283376,
+      "alignment_scale": 1.0978652795479857,
+      "frames": 4541,
+      "sequence": "00",
+      "depth_calls": 2775,
+      "actions": {
+        "initial": 1,
+        "relay": 1766,
+        "anchor_low_match": 2642,
+        "anchor_age": 132
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 5.205575618998769,
+      "rpe_translation_m": 0.07534128985082517,
+      "rpe_rotation_deg": 0.10849847514553297,
+      "alignment_scale": 1.1204565584102077,
+      "frames": 801,
+      "sequence": "03",
+      "depth_calls": 359,
+      "actions": {
+        "initial": 1,
+        "relay": 442,
+        "anchor_low_match": 318,
+        "anchor_age": 40
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 3.659910969586406,
+      "rpe_translation_m": 0.1436888479666819,
+      "rpe_rotation_deg": 0.11069379438043944,
+      "alignment_scale": 1.1041584259504333,
+      "frames": 271,
+      "sequence": "04",
+      "depth_calls": 155,
+      "actions": {
+        "initial": 1,
+        "relay": 116,
+        "anchor_low_match": 152,
+        "anchor_age": 2
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 16.696921935357405,
+      "rpe_translation_m": 0.07743906014156343,
+      "rpe_rotation_deg": 0.10091884773687526,
+      "alignment_scale": 1.0778677266324908,
+      "frames": 2761,
+      "sequence": "05",
+      "depth_calls": 1672,
+      "actions": {
+        "initial": 1,
+        "relay": 1089,
+        "anchor_age": 114,
+        "anchor_low_match": 1557
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 30.792271047977763,
+      "rpe_translation_m": 0.1311797032322791,
+      "rpe_rotation_deg": 0.11370139014618665,
+      "alignment_scale": 1.098259424918658,
+      "frames": 1101,
+      "sequence": "06",
+      "depth_calls": 666,
+      "actions": {
+        "initial": 1,
+        "relay": 435,
+        "anchor_low_match": 645,
+        "anchor_age": 20
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 8.24705302043457,
+      "rpe_translation_m": 0.06836693312784144,
+      "rpe_rotation_deg": 0.08935213716598506,
+      "alignment_scale": 1.1174744436875401,
+      "frames": 1101,
+      "sequence": "07",
+      "depth_calls": 611,
+      "actions": {
+        "initial": 1,
+        "relay": 490,
+        "anchor_age": 65,
+        "anchor_low_match": 545
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 38.32004385280968,
+      "rpe_translation_m": 0.09592583909892785,
+      "rpe_rotation_deg": 0.10690336835560067,
+      "alignment_scale": 1.0375422366268099,
+      "frames": 4071,
+      "sequence": "08",
+      "depth_calls": 2486,
+      "actions": {
+        "initial": 1,
+        "relay": 1585,
+        "anchor_low_match": 2362,
+        "anchor_age": 123
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 18.042712300604254,
+      "rpe_translation_m": 0.15552101950786992,
+      "rpe_rotation_deg": 0.11916264182772071,
+      "alignment_scale": 1.1140720561677233,
+      "frames": 1591,
+      "sequence": "09",
+      "depth_calls": 1050,
+      "actions": {
+        "initial": 1,
+        "relay": 541,
+        "anchor_age": 27,
+        "anchor_low_match": 1020,
+        "anchor_pnp_failure": 2
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    },
+    {
+      "model": "da3metric_large",
+      "threshold": "r80",
+      "ate_m": 14.699928764561314,
+      "rpe_translation_m": 0.08341619352791219,
+      "rpe_rotation_deg": 0.11667686632802228,
+      "alignment_scale": 1.115702837795043,
+      "frames": 1201,
+      "sequence": "10",
+      "depth_calls": 773,
+      "actions": {
+        "initial": 1,
+        "relay": 428,
+        "anchor_age": 45,
+        "anchor_low_match": 727
+      },
+      "processed_shape": [
+        154,
+        504
+      ]
+    }
+  ]
+}

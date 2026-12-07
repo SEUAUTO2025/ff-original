@@ -1,0 +1,15 @@
+{
+  "configuration_only_change": "policy.min_track_ratio: 0.5 -> 0.8",
+  "full_sequence_attempts": 44,
+  "successful_sequences_rescored": 36,
+  "original_scorer_max_absolute_difference": 1.3461454173580023e-15,
+  "logged_frames_verified": 72521,
+  "runtime_route_threshold_assertions": true,
+  "terminal_states": {
+    "depthpro2_l": "failed",
+    "moge2_vitl": "failed",
+    "moge3_vitl": "failed",
+    "da3metric_large": "failed"
+  },
+  "failed_prefixes_not_scored": true
+}
