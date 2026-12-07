@@ -90,4 +90,6 @@ MoGe 的额外依赖使用其官方固定版本：`utils3d-moge@62f09d5850948556
 
 分组“传统方法”，Session `traditional-metric-depth-a4-kitti-20261207`，四个模型分别登记。每个实验展示三个指标的逐序列静态 SVG、可悬停/缩放/平移的独立 HTML，以及原始数值表；未完成序列留空。
 
+四个模型的评测尝试全部结束后，另行汇总共同完整成功的序列，并通过 `comparison.json` 提供三指标的序列等权均值。图中明确标为共同成功子集，不能视为完整 00–10 的均值。该汇总按模型 `run_key` 匹配，旧运行的比较不会显示到新运行上。
+
 `dashboard/collect.py` 只读采集服务器 JSON/日志，使用本机独立加密凭据与固定 SSH 主机密钥；凭据不在仓库中。`dashboard/render.py` 接收 `--input-dir` 和 `--output-dir`。本机绘图依赖见 `dashboard/requirements.lock.txt`。看板打开时默认每 600 秒更新，关闭网页后不自动采集；可手动刷新。采集及绘图不会启动或停止实验。

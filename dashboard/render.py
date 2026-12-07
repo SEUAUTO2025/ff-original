@@ -25,6 +25,17 @@ def main():
     state = json.loads((source/'state.json').read_text())
     sequences = data['expected_sequences']
     rows = {row['sequence']: row for row in data['rows']}
+    common = None
+    comparison_path = source/'comparison.json'
+    if comparison_path.exists():
+        comparison = json.loads(comparison_path.read_text())
+        item = comparison.get('models', {}).get(data['model'])
+        if item and item.get('run_key') == data['run_key']:
+            common = dict(sequences=comparison['common_successful_sequences'], metrics=item['metrics'])
+    common_note = ''
+    if common:
+        common_note = f'Common {len(common["sequences"])} successful sequences only: '+ ' | '.join(
+            f'{label} = {common["metrics"][key]:.6f}' for key, label in METRICS)
     for row in rows.values():
         if not all(np.isfinite(row[k]) for k, _ in METRICS):
             raise ValueError('Non-finite completed metric')
@@ -38,12 +49,13 @@ def main():
         ax.set_ylim(0, max([rows[s][key] for s in sequences if s in rows], default=1)*1.15 or 1)
         if not rows:
             ax.text(.5, .5, 'Waiting for completed sequences', ha='center', transform=ax.transAxes)
-    fig.suptitle(data['model']+' | A4 LK/PnP | Sim(3) | '+str(len(rows))+'/'+str(len(sequences)))
+    fig.suptitle(data['model']+' | A4 LK/PnP | Sim(3) | '+str(len(rows))+'/'+str(len(sequences))+
+                 ('\n'+common_note if common_note else ''), fontsize=11)
     svg = dest/'metrics.svg'; fig.savefig(svg); plt.close(fig)
     # The interactive chart uses the same values, order, units and colours as the SVG.
     # Hover reveals exact values; wheel zoom and pointer dragging change the viewport.
     encoded = base64.b64encode(svg.read_bytes()).decode()
-    payload = json.dumps(dict(data=data, state=state, metrics=METRICS, colors=COLORS), ensure_ascii=False).replace('</', '<\\/')
+    payload = json.dumps(dict(data=data, state=state, metrics=METRICS, colors=COLORS, common=common), ensure_ascii=False).replace('</', '<\\/')
     template = '''<!doctype html><html><meta charset="utf-8"><style>
 body{font:14px system-ui;margin:20px;color:#172033;background:#f8fafc}h2{margin-bottom:6px}
 button{padding:7px 14px;margin:4px;border:1px solid #cbd5e1;background:white;border-radius:6px;cursor:pointer}
@@ -52,12 +64,15 @@ svg{width:100%;touch-action:none;cursor:grab}.tip{position:fixed;display:none;ba
 table{border-collapse:collapse;width:100%;background:white;margin-top:18px}td,th{padding:8px;text-align:right;border-bottom:1px solid #e2e8f0}td:first-child,th:first-child{text-align:left}
 #static{display:none;width:100%}.note{color:#526277}#failures{color:#b91c1c}
 </style><h2 id="title"></h2><div id="status" class="note"></div>
+<p id="common"></p>
 <p class="note">Sim(3) trajectory alignment. Adjacent-frame RPE. Hover for exact values; wheel to zoom; drag to pan. Missing sequences are not zero.</p>
 <button id="toggle">Static / interactive</button><button id="reset">Reset zoom</button>
 <div class="charts" id="charts"></div><img id="static" src="data:image/svg+xml;base64,__SVG__"><div class="tip" id="tip"></div>
 <div id="failures"></div><table id="table"></table><script>
 const P=__DATA__, D=P.data; document.getElementById('title').textContent=D.model+' · KITTI A4';
 document.getElementById('status').textContent=P.state.status+' — '+P.state.summary;
+if(P.common)document.getElementById('common').textContent='共同完整成功序列（'+P.common.sequences.join(', ')+
+ '）等权平均，仅代表该子集：'+P.metrics.map(([k,label])=>label+' = '+P.common.metrics[k].toFixed(6)).join(' | ');
 const map=Object.fromEntries(D.rows.map(r=>[r.sequence,r])), labels=D.expected_sequences;
 const tip=document.getElementById('tip'), NS='http://www.w3.org/2000/svg';
 function node(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;}
@@ -85,6 +100,7 @@ const table=document.getElementById('table');function row(items,head=false){cons
 const failed=new Set((D.failures||[]).map(x=>x.sequence));
 row(['Sequence',...P.metrics.map(x=>x[1])],true);labels.forEach(s=>row([s,...P.metrics.map(([k])=>map[s]?map[s][k].toPrecision(9):(failed.has(s)?'Tracking failed':'Pending / unavailable'))]));
 if(D.macro)row(['Macro mean (all sequences)',...P.metrics.map(([k])=>D.macro[k].toPrecision(9))]);
+if(P.common)row(['Common '+P.common.sequences.length+' successful sequences only',...P.metrics.map(([k])=>P.common.metrics[k].toPrecision(9))]);
 document.getElementById('failures').textContent=(D.failures||[]).map(x=>'KITTI '+x.sequence+': '+x.reason).join(' | ');
 document.getElementById('toggle').onclick=()=>{const s=document.getElementById('static'),c=document.getElementById('charts'),show=s.style.display!=='block';s.style.display=show?'block':'none';c.style.display=show?'none':'grid';};
 </script></html>'''

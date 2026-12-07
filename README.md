@@ -1,6 +1,15 @@
-# LingBot-Map-v2 实验实现
+# ff-original：单目度量深度 + A4 LK/PnP
 
-本分支新增了使用单目度量深度模型的 A4 LK/PnP 接力实验，入口、配置与评测协议见 [METRIC_DEPTH_A4.md](METRIC_DEPTH_A4.md)。原始源码快照保存在 `original` 分支；下面保留原说明。
+每隔 4 帧（或匹配不足时）调用单目度量深度模型，用新深度和跨帧 LK 匹配估计锚点位姿；其他帧运行 LK/PnP 接力与深度重投影。支持 Depth Pro 2-L、MoGe-2 ViT-L、MoGe-3 ViT-L、DA3Metric-Large，分别使用官方原生预处理和数据集标定内参。
+
+- [运行方法、模型配置与评测协议](METRIC_DEPTH_A4.md)
+- [KITTI 00–10 评测结果与失败记录](results/kitti_a4_20261207/README.md)
+- 新入口：`python -m metric_relay.run --config configs/metric_depth_a4_kitti.json --model <model> --output <new-directory> --run-key <new-id>`
+- `original` 分支保存源服务器原始源码快照；`metric-depth-a4` 分支包含本实验。
+
+## 原始 LingBot-Map-v2 源码说明
+
+以下为迁移时保留的原始说明，所列 LingBot 权重和历史结果不属于新的单目深度实验依赖。
 
 这份代码与单独传输的《LingBot-Map-v2 加速实验总结》配套。模型使用本机实际运行的工作树，其中包含发布版本 ad8112c 之后的本地选帧改动。每份文件的 SHA-256 见 SHA256SUMS。
 

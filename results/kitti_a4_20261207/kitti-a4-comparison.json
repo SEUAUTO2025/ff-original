@@ -1,0 +1,47 @@
+{
+  "common_successful_sequences": [
+    "00",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "models": {
+    "depthpro2_l": {
+      "run_key": "metric-a4-depthpro2_l-20261207-001",
+      "metrics": {
+        "ate_m": 10.705544845613844,
+        "rpe_translation_m": 0.12237842224858257,
+        "rpe_rotation_deg": 0.10686717819459775
+      }
+    },
+    "moge2_vitl": {
+      "run_key": "metric-a4-moge2_vitl-20261207-001",
+      "metrics": {
+        "ate_m": 11.2207590536518,
+        "rpe_translation_m": 0.11341735703815821,
+        "rpe_rotation_deg": 0.10253915407839072
+      }
+    },
+    "moge3_vitl": {
+      "run_key": "metric-a4-moge3_vitl-20261207-001",
+      "metrics": {
+        "ate_m": 11.059717986963891,
+        "rpe_translation_m": 0.11390042976706989,
+        "rpe_rotation_deg": 0.10160652746329532
+      }
+    },
+    "da3metric_large": {
+      "run_key": "metric-a4-da3metric_large-20261207-001",
+      "metrics": {
+        "ate_m": 13.923834689295642,
+        "rpe_translation_m": 0.14147151649550946,
+        "rpe_rotation_deg": 0.14156007926122358
+      }
+    }
+  }
+}

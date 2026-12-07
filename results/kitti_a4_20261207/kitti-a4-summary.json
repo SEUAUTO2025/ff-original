@@ -1,0 +1,1165 @@
+{
+  "protocol": "Per-sequence Sim(3), adjacent-frame RPE, RMSE",
+  "inference_code_commit": "7dc8ffe1e65d5a3cf94a576cf7e7acb722e6a394",
+  "original_snapshot_commit": "662145f1d29a3ba25ad44880767c9c92a1899d22",
+  "common_successful_sequences": [
+    "00",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "common_subset_macro": {
+    "depthpro2_l": {
+      "ate_m": 10.705544845613844,
+      "rpe_translation_m": 0.12237842224858257,
+      "rpe_rotation_deg": 0.10686717819459775
+    },
+    "moge2_vitl": {
+      "ate_m": 11.2207590536518,
+      "rpe_translation_m": 0.11341735703815821,
+      "rpe_rotation_deg": 0.10253915407839072
+    },
+    "moge3_vitl": {
+      "ate_m": 11.059717986963891,
+      "rpe_translation_m": 0.11390042976706989,
+      "rpe_rotation_deg": 0.10160652746329532
+    },
+    "da3metric_large": {
+      "ate_m": 13.923834689295642,
+      "rpe_translation_m": 0.14147151649550946,
+      "rpe_rotation_deg": 0.14156007926122358
+    }
+  },
+  "models": {
+    "depthpro2_l": {
+      "run_key": "metric-a4-depthpro2_l-20261207-001",
+      "model": "depthpro2_l",
+      "protocol": "Sim(3); adjacent-frame RPE RMSE",
+      "expected_sequences": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "rows": [
+        {
+          "ate_m": 25.236487790873106,
+          "rpe_translation_m": 0.09955545396150013,
+          "rpe_rotation_deg": 0.1446064589766271,
+          "alignment_scale": 1.0341848408574383,
+          "frames": 4541,
+          "sequence": "00",
+          "depth_calls": 1308,
+          "actions": {
+            "initial": 1,
+            "relay": 3233,
+            "anchor_age": 931,
+            "anchor_low_match": 362,
+            "anchor_pnp_failure": 14
+          },
+          "processed_shape": [
+            376,
+            1241
+          ]
+        },
+        {
+          "ate_m": 3.6596175426753734,
+          "rpe_translation_m": 0.0858151460539666,
+          "rpe_rotation_deg": 0.09197740684670264,
+          "alignment_scale": 1.0519741074689222,
+          "frames": 801,
+          "sequence": "03",
+          "depth_calls": 205,
+          "actions": {
+            "initial": 1,
+            "relay": 596,
+            "anchor_age": 191,
+            "anchor_low_match": 13
+          },
+          "processed_shape": [
+            375,
+            1242
+          ]
+        },
+        {
+          "ate_m": 1.285567188895918,
+          "rpe_translation_m": 0.18406621306360896,
+          "rpe_rotation_deg": 0.09958694320066676,
+          "alignment_scale": 0.9909459788659253,
+          "frames": 271,
+          "sequence": "04",
+          "depth_calls": 69,
+          "actions": {
+            "initial": 1,
+            "relay": 202,
+            "anchor_age": 66,
+            "anchor_low_match": 1,
+            "anchor_pnp_failure": 1
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 7.910478587126077,
+          "rpe_translation_m": 0.09796360621711221,
+          "rpe_rotation_deg": 0.08950655961767906,
+          "alignment_scale": 0.9646234057958396,
+          "frames": 2761,
+          "sequence": "05",
+          "depth_calls": 769,
+          "actions": {
+            "initial": 1,
+            "relay": 1992,
+            "anchor_age": 608,
+            "anchor_low_match": 160
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 16.5779106014508,
+          "rpe_translation_m": 0.1526569272377196,
+          "rpe_rotation_deg": 0.09738483736824469,
+          "alignment_scale": 0.9975018876411715,
+          "frames": 1101,
+          "sequence": "06",
+          "depth_calls": 300,
+          "actions": {
+            "initial": 1,
+            "relay": 801,
+            "anchor_age": 230,
+            "anchor_low_match": 60,
+            "anchor_pnp_failure": 9
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 4.581865383444708,
+          "rpe_translation_m": 0.07626849594837254,
+          "rpe_rotation_deg": 0.08946351703283917,
+          "alignment_scale": 1.0227008237713664,
+          "frames": 1101,
+          "sequence": "07",
+          "depth_calls": 286,
+          "actions": {
+            "initial": 1,
+            "relay": 815,
+            "anchor_age": 254,
+            "anchor_low_match": 31
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 22.181820958075974,
+          "rpe_translation_m": 0.1026671582278644,
+          "rpe_rotation_deg": 0.08811021807934422,
+          "alignment_scale": 0.9866322514544276,
+          "frames": 4071,
+          "sequence": "08",
+          "depth_calls": 1242,
+          "actions": {
+            "initial": 1,
+            "relay": 2829,
+            "anchor_age": 824,
+            "anchor_low_match": 416,
+            "anchor_pnp_failure": 1
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 6.7470900137790055,
+          "rpe_translation_m": 0.18264553790963126,
+          "rpe_rotation_deg": 0.14679376813652117,
+          "alignment_scale": 0.9946149589736915,
+          "frames": 1591,
+          "sequence": "09",
+          "depth_calls": 499,
+          "actions": {
+            "initial": 1,
+            "relay": 1092,
+            "anchor_age": 287,
+            "anchor_low_match": 183,
+            "anchor_pnp_failure": 28
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 8.169065544203633,
+          "rpe_translation_m": 0.11976726161746744,
+          "rpe_rotation_deg": 0.11437489449275498,
+          "alignment_scale": 0.9810492567934753,
+          "frames": 1201,
+          "sequence": "10",
+          "depth_calls": 377,
+          "actions": {
+            "initial": 1,
+            "relay": 824,
+            "anchor_age": 226,
+            "anchor_low_match": 145,
+            "anchor_pnp_failure": 5
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        }
+      ],
+      "failures": [
+        {
+          "sequence": "01",
+          "completed_frames": 206,
+          "total_frames": 1101,
+          "reason": "frame 206: fresh-depth reverse PnP failed (270 matches); no fabricated pose"
+        },
+        {
+          "sequence": "02",
+          "completed_frames": 276,
+          "total_frames": 4661,
+          "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+        }
+      ],
+      "macro": null,
+      "parameters": {
+        "dataset_root": "/root/autodl-tmp/datasets/kitti_odometry/dataset",
+        "device": "cuda",
+        "sequences": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10"
+        ],
+        "policy": {
+          "anchor_age": 4,
+          "min_track_ratio": 0.5,
+          "min_coverage": 0.0,
+          "max_corners": 600,
+          "max_depth": 200.0
+        },
+        "save_depth": false,
+        "models": {
+          "depthpro2_l": {
+            "kind": "depthpro2",
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/depthpro2-l.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+            ],
+            "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+            "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output"
+          },
+          "moge2_vitl": {
+            "kind": "moge",
+            "version": "v2",
+            "resolution_level": 9,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge2-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid; output restored to input resolution"
+          },
+          "moge3_vitl": {
+            "kind": "moge",
+            "version": "v3",
+            "resolution_level": 9,
+            "refine_steps": 3,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge3-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid and sparse refinement; output restored to input resolution"
+          },
+          "da3metric_large": {
+            "kind": "da3metric",
+            "process_res": 504,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/da3metric-large.safetensors",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/Depth-Anything-3/src"
+            ],
+            "upstream_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+            "native_geometry": "official upper_bound_resize 504, patch14; transformed dataset K; canonical depth times mean focal / 300"
+          }
+        }
+      },
+      "submitted_at": "2026-12-07T05:12:06.982214+00:00",
+      "parameter_count": 333958465
+    },
+    "moge2_vitl": {
+      "run_key": "metric-a4-moge2_vitl-20261207-001",
+      "model": "moge2_vitl",
+      "protocol": "Sim(3); adjacent-frame RPE RMSE",
+      "expected_sequences": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "rows": [
+        {
+          "ate_m": 17.252998207635468,
+          "rpe_translation_m": 0.08528932692199007,
+          "rpe_rotation_deg": 0.1339064208907659,
+          "alignment_scale": 1.1313132703924937,
+          "frames": 4541,
+          "sequence": "00",
+          "depth_calls": 1307,
+          "actions": {
+            "initial": 1,
+            "relay": 3234,
+            "anchor_age": 935,
+            "anchor_low_match": 360,
+            "anchor_pnp_failure": 11
+          },
+          "processed_shape": [
+            376,
+            1241
+          ]
+        },
+        {
+          "ate_m": 3.443778500786148,
+          "rpe_translation_m": 0.09474710075232719,
+          "rpe_rotation_deg": 0.09573344408572018,
+          "alignment_scale": 1.1679116204423996,
+          "frames": 801,
+          "sequence": "03",
+          "depth_calls": 205,
+          "actions": {
+            "initial": 1,
+            "relay": 596,
+            "anchor_age": 192,
+            "anchor_low_match": 12
+          },
+          "processed_shape": [
+            375,
+            1242
+          ]
+        },
+        {
+          "ate_m": 2.1562458999957013,
+          "rpe_translation_m": 0.17841337189895104,
+          "rpe_rotation_deg": 0.08842218569621081,
+          "alignment_scale": 1.211131628643063,
+          "frames": 271,
+          "sequence": "04",
+          "depth_calls": 69,
+          "actions": {
+            "initial": 1,
+            "relay": 202,
+            "anchor_age": 66,
+            "anchor_low_match": 2
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 13.847208485371112,
+          "rpe_translation_m": 0.08843859425004309,
+          "rpe_rotation_deg": 0.085556967178443,
+          "alignment_scale": 1.1097705251905978,
+          "frames": 2761,
+          "sequence": "05",
+          "depth_calls": 768,
+          "actions": {
+            "initial": 1,
+            "relay": 1993,
+            "anchor_age": 605,
+            "anchor_low_match": 161,
+            "anchor_pnp_failure": 1
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 14.117213779444711,
+          "rpe_translation_m": 0.11621035932974902,
+          "rpe_rotation_deg": 0.08020158920476643,
+          "alignment_scale": 1.1818619779945836,
+          "frames": 1101,
+          "sequence": "06",
+          "depth_calls": 295,
+          "actions": {
+            "initial": 1,
+            "relay": 806,
+            "anchor_age": 240,
+            "anchor_low_match": 54
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 6.750547959290156,
+          "rpe_translation_m": 0.07370595496706858,
+          "rpe_rotation_deg": 0.07782608379470865,
+          "alignment_scale": 1.116347450179749,
+          "frames": 1101,
+          "sequence": "07",
+          "depth_calls": 286,
+          "actions": {
+            "initial": 1,
+            "relay": 815,
+            "anchor_age": 254,
+            "anchor_low_match": 31
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 28.96899825325779,
+          "rpe_translation_m": 0.11180668637589124,
+          "rpe_rotation_deg": 0.09318440151792254,
+          "alignment_scale": 1.1095493811720087,
+          "frames": 4071,
+          "sequence": "08",
+          "depth_calls": 1237,
+          "actions": {
+            "initial": 1,
+            "relay": 2834,
+            "anchor_age": 827,
+            "anchor_low_match": 409
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 10.19982216062085,
+          "rpe_translation_m": 0.16933118325562055,
+          "rpe_rotation_deg": 0.16738595498453346,
+          "alignment_scale": 1.1157124393090287,
+          "frames": 1591,
+          "sequence": "09",
+          "depth_calls": 493,
+          "actions": {
+            "initial": 1,
+            "relay": 1098,
+            "anchor_age": 302,
+            "anchor_low_match": 182,
+            "anchor_pnp_failure": 8
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 4.250018236464273,
+          "rpe_translation_m": 0.10281363559178311,
+          "rpe_rotation_deg": 0.10063533935244554,
+          "alignment_scale": 1.1004667247099809,
+          "frames": 1201,
+          "sequence": "10",
+          "depth_calls": 377,
+          "actions": {
+            "initial": 1,
+            "relay": 824,
+            "anchor_age": 228,
+            "anchor_low_match": 147,
+            "anchor_pnp_failure": 1
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        }
+      ],
+      "failures": [
+        {
+          "sequence": "01",
+          "completed_frames": 207,
+          "total_frames": 1101,
+          "reason": "frame 207: fresh-depth reverse PnP failed (255 matches); no fabricated pose"
+        },
+        {
+          "sequence": "02",
+          "completed_frames": 276,
+          "total_frames": 4661,
+          "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+        }
+      ],
+      "macro": null,
+      "parameters": {
+        "dataset_root": "/root/autodl-tmp/datasets/kitti_odometry/dataset",
+        "device": "cuda",
+        "sequences": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10"
+        ],
+        "policy": {
+          "anchor_age": 4,
+          "min_track_ratio": 0.5,
+          "min_coverage": 0.0,
+          "max_corners": 600,
+          "max_depth": 200.0
+        },
+        "save_depth": false,
+        "models": {
+          "depthpro2_l": {
+            "kind": "depthpro2",
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/depthpro2-l.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+            ],
+            "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+            "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output"
+          },
+          "moge2_vitl": {
+            "kind": "moge",
+            "version": "v2",
+            "resolution_level": 9,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge2-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid; output restored to input resolution"
+          },
+          "moge3_vitl": {
+            "kind": "moge",
+            "version": "v3",
+            "resolution_level": 9,
+            "refine_steps": 3,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge3-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid and sparse refinement; output restored to input resolution"
+          },
+          "da3metric_large": {
+            "kind": "da3metric",
+            "process_res": 504,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/da3metric-large.safetensors",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/Depth-Anything-3/src"
+            ],
+            "upstream_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+            "native_geometry": "official upper_bound_resize 504, patch14; transformed dataset K; canonical depth times mean focal / 300"
+          }
+        }
+      },
+      "submitted_at": "2026-12-07T05:23:54.085529+00:00",
+      "parameter_count": 326209221
+    },
+    "moge3_vitl": {
+      "run_key": "metric-a4-moge3_vitl-20261207-001",
+      "model": "moge3_vitl",
+      "protocol": "Sim(3); adjacent-frame RPE RMSE",
+      "expected_sequences": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "rows": [
+        {
+          "ate_m": 23.988600410904446,
+          "rpe_translation_m": 0.0876043192878322,
+          "rpe_rotation_deg": 0.140825658781279,
+          "alignment_scale": 1.2040192668262963,
+          "frames": 4541,
+          "sequence": "00",
+          "depth_calls": 1307,
+          "actions": {
+            "initial": 1,
+            "relay": 3234,
+            "anchor_age": 937,
+            "anchor_low_match": 354,
+            "anchor_pnp_failure": 15
+          },
+          "processed_shape": [
+            376,
+            1241
+          ]
+        },
+        {
+          "ate_m": 3.1764762530824737,
+          "rpe_translation_m": 0.09524882422658892,
+          "rpe_rotation_deg": 0.0982221130333042,
+          "alignment_scale": 1.1801146959051565,
+          "frames": 801,
+          "sequence": "03",
+          "depth_calls": 205,
+          "actions": {
+            "initial": 1,
+            "relay": 596,
+            "anchor_age": 192,
+            "anchor_low_match": 12
+          },
+          "processed_shape": [
+            375,
+            1242
+          ]
+        },
+        {
+          "ate_m": 2.071887577636717,
+          "rpe_translation_m": 0.1764522702411839,
+          "rpe_rotation_deg": 0.09288391679207093,
+          "alignment_scale": 1.2718252646653947,
+          "frames": 271,
+          "sequence": "04",
+          "depth_calls": 69,
+          "actions": {
+            "initial": 1,
+            "relay": 202,
+            "anchor_age": 66,
+            "anchor_low_match": 2
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 13.452566289602997,
+          "rpe_translation_m": 0.08957265124049513,
+          "rpe_rotation_deg": 0.08836075686933054,
+          "alignment_scale": 1.165457803075998,
+          "frames": 2761,
+          "sequence": "05",
+          "depth_calls": 769,
+          "actions": {
+            "initial": 1,
+            "relay": 1992,
+            "anchor_age": 606,
+            "anchor_low_match": 160,
+            "anchor_pnp_failure": 2
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 14.035482244248607,
+          "rpe_translation_m": 0.12424736010900814,
+          "rpe_rotation_deg": 0.0831461576361322,
+          "alignment_scale": 1.2775951337157623,
+          "frames": 1101,
+          "sequence": "06",
+          "depth_calls": 294,
+          "actions": {
+            "initial": 1,
+            "relay": 807,
+            "anchor_age": 241,
+            "anchor_low_match": 52
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 6.319982720603996,
+          "rpe_translation_m": 0.0797844597131936,
+          "rpe_rotation_deg": 0.0843974911383437,
+          "alignment_scale": 1.1878295126705802,
+          "frames": 1101,
+          "sequence": "07",
+          "depth_calls": 286,
+          "actions": {
+            "initial": 1,
+            "relay": 815,
+            "anchor_age": 254,
+            "anchor_low_match": 31
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 21.836569938062194,
+          "rpe_translation_m": 0.1137233610223948,
+          "rpe_rotation_deg": 0.09662601593697023,
+          "alignment_scale": 1.1835899535993448,
+          "frames": 4071,
+          "sequence": "08",
+          "depth_calls": 1234,
+          "actions": {
+            "initial": 1,
+            "relay": 2837,
+            "anchor_age": 834,
+            "anchor_low_match": 399
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 11.131392957277436,
+          "rpe_translation_m": 0.17042783362172761,
+          "rpe_rotation_deg": 0.13199196882587472,
+          "alignment_scale": 1.150046037212659,
+          "frames": 1591,
+          "sequence": "09",
+          "depth_calls": 493,
+          "actions": {
+            "initial": 1,
+            "relay": 1098,
+            "anchor_age": 303,
+            "anchor_low_match": 183,
+            "anchor_pnp_failure": 6
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        },
+        {
+          "ate_m": 3.5245034912561537,
+          "rpe_translation_m": 0.08804278844120468,
+          "rpe_rotation_deg": 0.0980046681563523,
+          "alignment_scale": 1.1052563945152214,
+          "frames": 1201,
+          "sequence": "10",
+          "depth_calls": 376,
+          "actions": {
+            "initial": 1,
+            "relay": 825,
+            "anchor_age": 230,
+            "anchor_low_match": 142,
+            "anchor_pnp_failure": 3
+          },
+          "processed_shape": [
+            370,
+            1226
+          ]
+        }
+      ],
+      "failures": [
+        {
+          "sequence": "01",
+          "completed_frames": 201,
+          "total_frames": 1101,
+          "reason": "frame 201: fresh-depth reverse PnP failed (426 matches); no fabricated pose"
+        },
+        {
+          "sequence": "02",
+          "completed_frames": 276,
+          "total_frames": 4661,
+          "reason": "frame 276: fresh-depth reverse PnP failed (251 matches); no fabricated pose"
+        }
+      ],
+      "macro": null,
+      "parameters": {
+        "dataset_root": "/root/autodl-tmp/datasets/kitti_odometry/dataset",
+        "device": "cuda",
+        "sequences": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10"
+        ],
+        "policy": {
+          "anchor_age": 4,
+          "min_track_ratio": 0.5,
+          "min_coverage": 0.0,
+          "max_corners": 600,
+          "max_depth": 200.0
+        },
+        "save_depth": false,
+        "models": {
+          "depthpro2_l": {
+            "kind": "depthpro2",
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/depthpro2-l.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+            ],
+            "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+            "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output"
+          },
+          "moge2_vitl": {
+            "kind": "moge",
+            "version": "v2",
+            "resolution_level": 9,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge2-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid; output restored to input resolution"
+          },
+          "moge3_vitl": {
+            "kind": "moge",
+            "version": "v3",
+            "resolution_level": 9,
+            "refine_steps": 3,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge3-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid and sparse refinement; output restored to input resolution"
+          },
+          "da3metric_large": {
+            "kind": "da3metric",
+            "process_res": 504,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/da3metric-large.safetensors",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/Depth-Anything-3/src"
+            ],
+            "upstream_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+            "native_geometry": "official upper_bound_resize 504, patch14; transformed dataset K; canonical depth times mean focal / 300"
+          }
+        }
+      },
+      "submitted_at": "2026-12-07T05:30:03.789602+00:00",
+      "parameter_count": 370284393
+    },
+    "da3metric_large": {
+      "run_key": "metric-a4-da3metric_large-20261207-001",
+      "model": "da3metric_large",
+      "protocol": "Sim(3); adjacent-frame RPE RMSE",
+      "expected_sequences": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "rows": [
+        {
+          "ate_m": 31.639181389396203,
+          "rpe_translation_m": 0.10697956601527636,
+          "rpe_rotation_deg": 0.16304269538311547,
+          "alignment_scale": 1.1009797726159805,
+          "frames": 4541,
+          "sequence": "00",
+          "depth_calls": 1185,
+          "actions": {
+            "initial": 1,
+            "relay": 3356,
+            "anchor_age": 1017,
+            "anchor_low_match": 164,
+            "anchor_pnp_failure": 3
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 6.392157771535668,
+          "rpe_translation_m": 0.11198542643098308,
+          "rpe_rotation_deg": 0.12473587572031183,
+          "alignment_scale": 1.1233581871449594,
+          "frames": 801,
+          "sequence": "03",
+          "depth_calls": 201,
+          "actions": {
+            "initial": 1,
+            "relay": 600,
+            "anchor_age": 200
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 2.5912874383758804,
+          "rpe_translation_m": 0.23624196056815208,
+          "rpe_rotation_deg": 0.14861320887831675,
+          "alignment_scale": 1.0894974081419402,
+          "frames": 271,
+          "sequence": "04",
+          "depth_calls": 69,
+          "actions": {
+            "initial": 1,
+            "relay": 202,
+            "anchor_age": 65,
+            "anchor_low_match": 3
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 11.96675283702025,
+          "rpe_translation_m": 0.1113249694875269,
+          "rpe_rotation_deg": 0.12742129966697652,
+          "alignment_scale": 1.0586208620750215,
+          "frames": 2761,
+          "sequence": "05",
+          "depth_calls": 715,
+          "actions": {
+            "initial": 1,
+            "relay": 2046,
+            "anchor_age": 632,
+            "anchor_low_match": 82
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 21.390729859314128,
+          "rpe_translation_m": 0.19281163113534708,
+          "rpe_rotation_deg": 0.14433144615357285,
+          "alignment_scale": 1.1161777165533942,
+          "frames": 1101,
+          "sequence": "06",
+          "depth_calls": 285,
+          "actions": {
+            "initial": 1,
+            "relay": 816,
+            "anchor_age": 252,
+            "anchor_low_match": 31,
+            "anchor_pnp_failure": 1
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 4.453233262788318,
+          "rpe_translation_m": 0.08434330633328956,
+          "rpe_rotation_deg": 0.10889991993255321,
+          "alignment_scale": 1.0924745284027209,
+          "frames": 1101,
+          "sequence": "07",
+          "depth_calls": 283,
+          "actions": {
+            "initial": 1,
+            "relay": 818,
+            "anchor_age": 256,
+            "anchor_low_match": 26
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 22.232414522553274,
+          "rpe_translation_m": 0.12131311667829783,
+          "rpe_rotation_deg": 0.1292593319044356,
+          "alignment_scale": 1.058746398814927,
+          "frames": 4071,
+          "sequence": "08",
+          "depth_calls": 1074,
+          "actions": {
+            "initial": 1,
+            "relay": 2997,
+            "anchor_age": 902,
+            "anchor_low_match": 171
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 15.28579721627517,
+          "rpe_translation_m": 0.18616701103195396,
+          "rpe_rotation_deg": 0.17112289778879625,
+          "alignment_scale": 1.1100148534889518,
+          "frames": 1591,
+          "sequence": "09",
+          "depth_calls": 435,
+          "actions": {
+            "initial": 1,
+            "relay": 1156,
+            "anchor_age": 325,
+            "anchor_low_match": 106,
+            "anchor_pnp_failure": 3
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        },
+        {
+          "ate_m": 9.362957906401892,
+          "rpe_translation_m": 0.12207666077875834,
+          "rpe_rotation_deg": 0.15661403792293363,
+          "alignment_scale": 1.1098767866286035,
+          "frames": 1201,
+          "sequence": "10",
+          "depth_calls": 335,
+          "actions": {
+            "initial": 1,
+            "relay": 866,
+            "anchor_age": 244,
+            "anchor_low_match": 89,
+            "anchor_pnp_failure": 1
+          },
+          "processed_shape": [
+            154,
+            504
+          ]
+        }
+      ],
+      "failures": [
+        {
+          "sequence": "01",
+          "completed_frames": 1063,
+          "total_frames": 1101,
+          "reason": "frame 1063: fresh-depth reverse PnP failed (58 matches); no fabricated pose"
+        },
+        {
+          "sequence": "02",
+          "completed_frames": 264,
+          "total_frames": 4661,
+          "reason": "frame 264: fresh-depth reverse PnP failed (430 matches); no fabricated pose"
+        }
+      ],
+      "macro": null,
+      "parameters": {
+        "dataset_root": "/root/autodl-tmp/datasets/kitti_odometry/dataset",
+        "device": "cuda",
+        "sequences": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10"
+        ],
+        "policy": {
+          "anchor_age": 4,
+          "min_track_ratio": 0.5,
+          "min_coverage": 0.0,
+          "max_corners": 600,
+          "max_depth": 200.0
+        },
+        "save_depth": false,
+        "models": {
+          "depthpro2_l": {
+            "kind": "depthpro2",
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/depthpro2-l.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+            ],
+            "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+            "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output"
+          },
+          "moge2_vitl": {
+            "kind": "moge",
+            "version": "v2",
+            "resolution_level": 9,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge2-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid; output restored to input resolution"
+          },
+          "moge3_vitl": {
+            "kind": "moge",
+            "version": "v3",
+            "resolution_level": 9,
+            "refine_steps": 3,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/moge3-vitl.pt",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/MoGe"
+            ],
+            "upstream_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+            "native_geometry": "official adaptive encoder patch grid and sparse refinement; output restored to input resolution"
+          },
+          "da3metric_large": {
+            "kind": "da3metric",
+            "process_res": 504,
+            "checkpoint": "/root/autodl-tmp/ff-original-weights/da3metric-large.safetensors",
+            "python_paths": [
+              "/root/autodl-tmp/ff-original-deps/Depth-Anything-3/src"
+            ],
+            "upstream_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+            "native_geometry": "official upper_bound_resize 504, patch14; transformed dataset K; canonical depth times mean focal / 300"
+          }
+        }
+      },
+      "submitted_at": "2026-12-07T05:35:54.090935+00:00",
+      "parameter_count": 334171394
+    }
+  }
+}
