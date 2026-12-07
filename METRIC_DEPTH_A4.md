@@ -53,6 +53,14 @@ KITTI 位姿真值定义在 rectified camera 0；评分前通过 `P2` 的标定�
 
 ## 评测与结果
 
+7Scenes 和 VBR 使用 `configs/metric_depth_a4_7scenes_r80.json`、`configs/metric_depth_a4_vbr_r80.json`，均为 A4、累计保留率 80%。保持同一 `python -m metric_relay.run` 入口，只替换 `--config`、输出目录和运行标识。模型原生预处理、LK/PnP 和评分公式与 KITTI 相同。
+
+7Scenes 沿用原仓库七场景 `seq-01` 子集（6,500 帧），不是官方重定位 TestSplit。输入 `<root>/<scene>/seq-01/*.color.png`，评分读取对应 `.pose.txt`；RGB 内参沿用原协议 `fx=fy=525, cx=320, cy=240`。真值深度不参与模型推理。
+
+VBR 使用七条 `*_processed_aligned` 序列，输入各序列 `rgb/*.png` 和 `intrinsics.txt`，评分使用 `camera_pose.txt` 的 `index tx ty tz qx qy qz qw`。位姿已按排序后的 RGB 顺序重新编号为 0..N-1；图片名仍可能保留不同起点或步长，因此按排序后的行序对应，不能把图片名直接当作位姿行号。标定在序列内复用。图像使用原始分辨率交给各模型适配器。
+
+两个数据集各四模型，在原“传统方法” Session 追加八条独立记录，保留 KITTI 记录。
+
 KITTI 00–10，全帧、stride 1。三个指标沿用原仓库 `evaluation/lingbot2_vs_abot_20261130/score.py` 的公式：
 
 - 每条序列拟合一次 Sim(3)，计算平移 ATE RMSE（米）。

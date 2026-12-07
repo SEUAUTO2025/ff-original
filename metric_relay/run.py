@@ -1,4 +1,4 @@
-"""Run complete KITTI sequences and publish incremental, explicit results."""
+"""Run complete calibrated image sequences and publish incremental, explicit results."""
 import argparse
 from collections import Counter
 from dataclasses import asdict
@@ -9,7 +9,7 @@ import traceback
 import cv2
 import numpy as np
 import torch
-from .data import KittiSequence
+from .data import open_sequence
 from .metrics import score
 from .models import load_provider
 from .state import dump, RunState
@@ -28,6 +28,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
             raise FileExistsError(f'Use a new output directory for a new run: {output}')
     state = RunState(output, run_key)
     selected = sequences or config['sequences']
+    dataset = config.get('dataset', 'kitti')
     summary = dict(run_key=run_key, model=model_name, protocol='Sim(3); adjacent-frame RPE RMSE',
                    expected_sequences=selected, rows=[], failures=[], macro=None,
                    parameters=config, submitted_at=datetime.now(timezone.utc).isoformat())
@@ -41,7 +42,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
         policy = Policy(**config.get('policy', {}))
         dump(output/'run_config.json', dict(model=model_name, model_config=config['models'][model_name],
                                           policy=asdict(policy), sequences=selected, max_frames=max_frames))
-        datasets = [(seq, KittiSequence(config['dataset_root'], seq, max_frames)) for seq in selected]
+        datasets = [(seq, open_sequence(config, seq, max_frames)) for seq in selected]
         total = sum(len(data) for _, data in datasets)
         done = 0
         for sequence, data in datasets:
@@ -49,7 +50,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
             directory = output/sequence; directory.mkdir(exist_ok=True)
             poses, actions, records = [], [], []
             failure = None
-            print(f'START {model_name} KITTI {sequence} frames={len(data)}', flush=True)
+            print(f'START {model_name} {dataset} {sequence} frames={len(data)}', flush=True)
             with (directory/'frames.jsonl').open('w') as log:
                 for index in range(len(data)):
                     try:
@@ -64,7 +65,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                     log.write(json.dumps(row)+'\n')
                     if index % 20 == 0:
                         log.flush()
-                        state.update(summary=f'{model_name}: KITTI {sequence} {index+1}/{len(data)}',
+                        state.update(summary=f'{model_name}: {dataset} {sequence} {index+1}/{len(data)}',
                                      progress=dict(done=done+index+1, total=total, sequence=sequence, frame=index+1,
                                                    completed_sequences=len(summary['rows'])))
                         print(f'FRAME {sequence} {index+1}/{len(data)} depth_calls={tracker.depth_calls} action={result["action"]}', flush=True)
@@ -102,7 +103,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
         if summary['failures']:
             state.finish('failed', f'Finished evaluation attempts; {len(summary["failures"])} sequence(s) lost tracking. No partial trajectory reported as complete.')
             return 2
-        state.finish('completed', f'All {len(selected)} KITTI sequences completed and scored')
+        state.finish('completed', f'All {len(selected)} {dataset} sequences completed and scored')
         return 0
     except BaseException as exc:
         state.finish('failed', f'{type(exc).__name__}: {exc}')

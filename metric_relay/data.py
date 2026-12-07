@@ -1,7 +1,57 @@
-"""KITTI rectified colour camera with calibrated intrinsics and camera-correct GT."""
+"""Calibrated KITTI, 7Scenes and aligned VBR RGB sequence readers."""
 from pathlib import Path
 import cv2
 import numpy as np
+
+
+class SevenScenesSequence:
+    def __init__(self, root, sequence, max_frames=None):
+        self.directory = Path(root)/sequence/'seq-01'
+        self.images = sorted(self.directory.glob('*.color.png'))[:max_frames]
+        if not self.images:
+            raise FileNotFoundError(self.directory)
+        # RGB calibration used by the original repository's 7Scenes protocol.
+        self.K = np.array([[525., 0., 320.], [0., 525., 240.], [0., 0., 1.]])
+
+    def __len__(self):
+        return len(self.images)
+
+    def frame(self, index):
+        bgr = cv2.imread(str(self.images[index]), cv2.IMREAD_COLOR)
+        if bgr is None:
+            raise OSError(self.images[index])
+        return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), self.K.copy()
+
+    def ground_truth(self):
+        return np.stack([np.loadtxt(p.with_name(p.name.replace('.color.png', '.pose.txt')))
+                         for p in self.images])
+
+
+class VBRSequence(SevenScenesSequence):
+    def __init__(self, root, sequence, max_frames=None):
+        self.directory = Path(root)/sequence
+        self.images = sorted((self.directory/'rgb').glob('*.png'))[:max_frames]
+        if not self.images:
+            raise FileNotFoundError(self.directory)
+        self.K = np.loadtxt(self.directory/'intrinsics.txt').reshape(3, 3)
+
+    def ground_truth(self):
+        from scipy.spatial.transform import Rotation
+        raw = np.loadtxt(self.directory/'camera_pose.txt')
+        # processed_aligned poses are reindexed 0..N-1 in sorted RGB order.
+        # RGB filenames may retain a different starting index or stride.
+        if len(raw) < len(self.images):
+            raise ValueError('Not enough VBR ground-truth poses')
+        selected = raw[:len(self.images)]
+        result = np.tile(np.eye(4), (len(selected), 1, 1))
+        result[:, :3, :3] = Rotation.from_quat(selected[:, 4:8]).as_matrix()
+        result[:, :3, 3] = selected[:, 1:4]
+        return result
+
+
+def open_sequence(config, sequence, max_frames=None):
+    loader = {'kitti': KittiSequence, '7scenes': SevenScenesSequence, 'vbr': VBRSequence}[config.get('dataset', 'kitti')]
+    return loader(config['dataset_root'], sequence, max_frames)
 
 
 class KittiSequence:
