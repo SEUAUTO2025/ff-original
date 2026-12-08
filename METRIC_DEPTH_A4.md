@@ -1,5 +1,7 @@
 # depth-a4-pnp+：刷新帧正向 PnP
 
+当前 BERLOF 对照仅将 PnP 内点空间覆盖门槛从 4×3 网格中的至少 4 格降为至少 3 格。其余设置保持不变：至少24内点且比例至少25%、300点新旧并集、A4、50%累计保留率、1像素前后向检查、关闭历史位姿初值。KITTI 01/02 顺序测试，首次失败即停。
+
 本轮使用 BERLOF（OpenCV 稀疏 RLOF 的 ST_BILINEAR 求解器与鲁棒 M-estimator），保留300候选点新旧并集、A4、50%累计保留率和PnP至少24内点且比例至少25%的条件。配置 flow_method=berlof、motion_guided_lk=false。
 
 从 ff-original/metric-depth-a4 的 b4ca2e3 派生，非刷新帧仍使用固定锚点三维点。刷新帧改用上一帧输出深度正向定位，再刷新当前深度供后续帧使用。反投影仍用于建立三维点，删除的是反向 PnP。

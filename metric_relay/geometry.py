@@ -99,7 +99,7 @@ def pnp(points, uv, K, shape, seed=42):
             return None, n
         h, w = shape
         cells = (q[ix, 0] * 4 / w).astype(int) + 4 * (q[ix, 1] * 3 / h).astype(int)
-        if len(np.unique(cells)) < 4:
+        if len(np.unique(cells)) < 3:
             return None, n
         r, t = cv2.solvePnPRefineLM(X[ix], q[ix], K, None, r, t)
         fit = cv2.projectPoints(X[ix], r, t, K, None)[0][:, 0]
