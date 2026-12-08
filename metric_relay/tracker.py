@@ -71,19 +71,20 @@ class MetricRelay:
                     reason = 'low_coverage'
             refresh = due or ratio < self.policy.min_track_ratio or transform is None or coverage < self.policy.min_coverage
             if refresh:
-                depth, valid = self._depth(frame)
                 # New corners in the preceding image replenish the shrinking relay set.
                 previous_uv = corners(self.prev_gray, self.policy.max_corners)
                 current_uv, bridge_ok = lk(self.prev_gray, current, previous_uv)
                 previous_uv, current_uv = previous_uv[bridge_ok], current_uv[bridge_ok]
-                current_xyz, depth_ok = sample_points(depth, valid, current_uv, frame.K)
-                # Source points now live in CURRENT camera coordinates. Target observations
-                # live in PREVIOUS image coordinates: PnP returns current -> previous.
-                current_to_previous, inliers = pnp(
-                    current_xyz, previous_uv[depth_ok], self.prev_K, self.prev_gray.shape, 42+index)
-                if current_to_previous is None:
-                    raise TrackingLost(f'frame {index}: fresh-depth reverse PnP failed ({len(current_xyz)} matches); no fabricated pose')
-                pose = self.prev_pose @ current_to_previous
+                previous_xyz, depth_ok = sample_points(
+                    self.prev_depth, self.prev_valid, previous_uv, self.prev_K)
+                # Locate CURRENT from PREVIOUS output depth, before predicting
+                # new depth. New current depth is only used by subsequent frames.
+                previous_to_current, inliers = pnp(
+                    previous_xyz, current_uv[depth_ok], frame.K, current.shape, 42+index)
+                if previous_to_current is None:
+                    raise TrackingLost(f'frame {index}: previous-depth forward PnP failed ({len(previous_xyz)} matches; refresh={reason}); no fabricated pose')
+                pose = self.prev_pose @ np.linalg.inv(previous_to_current)
+                depth, valid = self._depth(frame)
                 self._anchor(frame, current, pose, depth, valid, index)
                 action = 'anchor_'+reason
                 coverage = float(valid.mean())
@@ -94,6 +95,8 @@ class MetricRelay:
         self.prev_gray = current
         self.prev_pose = pose.copy()
         self.prev_K = frame.K.copy()
+        self.prev_depth = depth.detach().cpu().numpy() if hasattr(depth, 'detach') else depth
+        self.prev_valid = valid.detach().cpu().numpy() if hasattr(valid, 'detach') else valid
         return dict(pose=pose, depth=depth, valid=valid, K=frame.K,
                     action=action, anchor_id=self.anchor_id, track_ratio=ratio,
                     inliers=inliers, coverage=coverage, depth_calls=self.depth_calls,

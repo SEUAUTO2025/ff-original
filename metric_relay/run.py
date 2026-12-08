@@ -97,6 +97,12 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
             if len(summary['rows']) == len(selected):
                 summary['macro'] = {key: float(np.mean([r[key] for r in summary['rows']])) for key in METRICS}
             dump(output/'summary.json', summary)
+            if failure is not None and config.get('stop_on_tracking_failure', False):
+                state.update(progress=dict(done=done-len(data)+len(poses), total=total,
+                                           completed_sequences=len(summary['rows']),
+                                           failed_sequences=len(summary['failures'])))
+                state.finish('failed', 'Stopped on first tracking failure; remaining sequences were not attempted')
+                return 2
             state.update(progress=dict(done=done, total=total, completed_sequences=len(summary['rows']), failed_sequences=len(summary['failures'])))
             del tracker
             torch.cuda.empty_cache()

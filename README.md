@@ -1,3 +1,11 @@
+# depth-a4-pnp+
+
+本分支保留非刷新帧的固定锚点三维点 PnP；刷新帧用上一帧输出深度正向 PnP 定位，随后预测当前新深度并建立新锚点供后续帧使用。配置 `configs/depth_a4_pnp_plus_kitti.json`：A4、50%、KITTI 01/02、首次跟踪失败立即停止。详见 [运行说明](METRIC_DEPTH_A4.md)。
+
+以下说明和已有结果为原始基线历史，不代表本分支测试结果。
+
+---
+
 # ff-original：单目度量深度 + A4 LK/PnP
 
 每隔 4 帧（或匹配不足时）调用单目度量深度模型，用新深度和跨帧 LK 匹配估计锚点位姿；其他帧运行 LK/PnP 接力与深度重投影。支持 Depth Pro 2-L、MoGe-2 ViT-L、MoGe-3 ViT-L、DA3Metric-Large，分别使用官方原生预处理和数据集标定内参。

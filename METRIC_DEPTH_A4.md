@@ -1,3 +1,19 @@
+# depth-a4-pnp+：刷新帧正向 PnP
+
+从 ff-original/metric-depth-a4 的 b4ca2e3 派生，非刷新帧仍使用固定锚点三维点。刷新帧改用上一帧输出深度正向定位，再刷新当前深度供后续帧使用。反投影仍用于建立三维点，删除的是反向 PnP。
+
+本次测试使用 A4、50% 累计 LK 保留率、原生分辨率和原有 Sim(3) 评分：
+```bash
+cd /root/autodl-tmp/ff-depth-a4-pnp-plus
+/root/autodl-tmp/ff-original-env/bin/python -u -m metric_relay.run \
+ --config configs/depth_a4_pnp_plus_kitti.json --model depthpro2_l \
+ --output /root/autodl-tmp/ff-depth-a4-pnp-plus-runs/first-stop/depthpro2_l \
+ --run-key depth-a4-pnp-plus-depthpro2_l-20261208-001
+```
+配置启用 `stop_on_tracking_failure`：01/02 中任何序列跟踪失败即退出，不继续下一条。批次按 Depth Pro 2、MoGe-2、MoGe-3、DA3Metric 顺序串行运行，任一失败后不启动后续模型。历史 results 仅为旧实现基线。
+
+---
+
 # 单目度量深度 + LK/PnP 接力
 
 本分支在 `original` 源码快照基础上新增 `metric_relay`，复用原接力方案的金字塔 LK、AP3P RANSAC、LM 精修和固定三维地标思路。原 LingBot 实现保留在原目录，新的运行入口不导入 LingBot，不需要其权重或 KV cache。
@@ -29,10 +45,10 @@ cd /root/autodl-tmp/ff-original
 1. 第一帧预测度量深度，位姿设为单位矩阵。使用数据集内参将角点反投影成三维点，建立锚点。
 2. 普通帧通过上一帧灰度图及二维点做 LK；二维位置逐帧更新，三维地标仍固定在真实深度锚点坐标系中。PnP 求出锚点到当前帧的变换 `T_cur_anchor`，输出 `pose_cur = pose_anchor @ inverse(T_cur_anchor)`。
 3. 锚龄达到 4、存活点数与锚点初始有效点数之比低于配置的 `min_track_ratio`（原对照 50%，r80 对照 80%），或 PnP 失败时，预测**当前帧**深度。无未来帧、无真值位姿输入。当前帧随后成为供下一帧使用的新锚点。这个累计 LK 保留率门槛独立于 PnP 内点比例和空间分布检查。
-4. 新锚点的位姿通过**反向 PnP**求得：重新检测前一帧角点并 LK 到当前帧，用当前帧的新深度和内参将当前二维点反投影成三维点；以其在前一帧的二维位置为观测，PnP 得到 `T_prev_cur`，于是 `pose_cur = pose_prev @ T_prev_cur`。重新检测角点可补充之前接力流失的点。
+4. 刷新帧先用**上一帧输出深度**做正向 PnP：重新检测上一帧角点并 LK 到当前帧，在上一帧深度图采样、用上一帧 K 反投影；以当前帧二维匹配为观测求 `T_cur_prev`，得到 `pose_cur = pose_prev @ inverse(T_cur_prev)`。定位成功后才调用模型预测当前新深度、更新当前锚点三维点供后续帧使用。新深度不参与当前帧的定位，已删除反向 PnP。
 5. 接力帧深度由原锚点深度、相对变换和当前内参进行四邻域投影，碰撞保留近表面。未覆盖位置保持深度 0 且 `valid=false`，不当成真实深度。默认不以覆盖率触发刷新；可通过 `min_coverage` 启用该条件。
 
-如果新深度仍无法提供可靠的跨帧 PnP，该序列明确记录 `TrackingLost`，保存已产生轨迹后继续尝试其他序列。不会填入静止位姿，不会把失败序列的前缀成绩当成全序列成绩。深度估计本身不能解决完全丢失对应点后的定位。
+如果上一帧深度无法提供可靠的正向 PnP，该序列明确记录 `TrackingLost`，保存已产生轨迹后继续尝试其他序列。不会填入静止位姿，不会把失败序列的前缀成绩当成全序列成绩。深度估计本身不能解决完全丢失对应点后的定位。
 
 ## 模型、分辨率与内参
 
