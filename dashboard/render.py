@@ -52,7 +52,7 @@ def main():
         ax.set_ylim(0, max([rows[s][key] for s in sequences if s in rows], default=1)*1.15 or 1)
         if not rows:
             ax.text(.5, .5, 'Waiting for completed sequences', ha='center', transform=ax.transAxes)
-    fig.suptitle(data['model']+' | LK/reverse PnP + VGGT-mu'+retention_note+' | Sim(3) | '+str(len(rows))+'/'+str(len(sequences))+
+    fig.suptitle(data['model']+' | LK + VGGT-mu'+retention_note+' | Sim(3) | '+str(len(rows))+'/'+str(len(sequences))+
                  ('\n'+common_note if common_note else ''), fontsize=11)
     svg = dest/'metrics.svg'; fig.savefig(svg); plt.close(fig)
     # The interactive chart uses the same values, order, units and colours as the SVG.

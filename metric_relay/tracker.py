@@ -22,7 +22,7 @@ class MetricRelay:
         self.provider = provider
         self.policy = policy
         self.fallback = fallback
-        self.fallback_calls = 0
+        self.pose_model_calls = 0
         self.anchor_id = -1
         self.prev_gray = None
         self.prev_pose = None
@@ -75,23 +75,14 @@ class MetricRelay:
                     reason = 'low_coverage'
             refresh = due or ratio < self.policy.min_track_ratio or transform is None or coverage < self.policy.min_coverage
             if refresh:
-                # Fresh current depth supplies CURRENT 3D; previous pixels are 2D.
+                # Every fresh depth frame also receives a learned pairwise pose.
                 depth, valid = self._depth(frame)
-                previous_uv = corners(self.prev_gray, self.policy.max_corners)
-                current_uv, bridge_ok = lk(self.prev_gray, current, previous_uv)
-                current_xyz, depth_ok = sample_points(
-                    depth, valid, current_uv[bridge_ok], frame.K)
-                current_to_previous, inliers = pnp(
-                    current_xyz, previous_uv[bridge_ok][depth_ok], self.prev_K,
-                    self.prev_gray.shape, 42+index)
-                if current_to_previous is None:
-                    current_to_previous = self.fallback.predict(
-                        self.prev_rgb, rgb, self.prev_input_K, K)
-                    self.fallback_calls += 1
-                    pose_source = 'vggt_mu'
-                    action = 'fallback_'+reason
-                else:
-                    action = 'anchor_'+reason
+                current_to_previous = self.fallback.predict(
+                    self.prev_rgb, rgb, self.prev_input_K, K)
+                self.pose_model_calls += 1
+                pose_source = 'vggt_mu'
+                action = 'refresh_'+reason
+                inliers = 0
                 pose = self.prev_pose @ current_to_previous
                 # Start a new set of current-frame corners after every refresh.
                 self._anchor(frame, current, pose, depth, valid, index)
@@ -108,5 +99,5 @@ class MetricRelay:
         return dict(pose=pose, depth=depth, valid=valid, K=frame.K,
                     action=action, anchor_id=self.anchor_id, track_ratio=ratio,
                     inliers=inliers, coverage=coverage, depth_calls=self.depth_calls,
-                    pose_source=pose_source, fallback_calls=self.fallback_calls,
+                    pose_source=pose_source, pose_model_calls=self.pose_model_calls,
                     height=current.shape[0], width=current.shape[1])

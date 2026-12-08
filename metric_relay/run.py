@@ -62,7 +62,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                         failure = str(exc)
                         break
                     poses.append(result['pose']); actions.append(result['action'])
-                    row = {k: result[k] for k in ('action', 'anchor_id', 'track_ratio', 'inliers', 'coverage', 'depth_calls', 'height', 'width', 'pose_source', 'fallback_calls')}
+                    row = {k: result[k] for k in ('action', 'anchor_id', 'track_ratio', 'inliers', 'coverage', 'depth_calls', 'height', 'width', 'pose_source', 'pose_model_calls')}
                     row['frame'] = index
                     log.write(json.dumps(row)+'\n')
                     if index % 20 == 0:
@@ -84,7 +84,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                 metrics, aligned = score(prediction, gt)
                 np.save(directory/'poses_aligned.npy', aligned)
                 np.save(directory/'poses_gt.npy', gt)
-                metrics.update(sequence=sequence, depth_calls=tracker.depth_calls, fallback_calls=tracker.fallback_calls,
+                metrics.update(sequence=sequence, depth_calls=tracker.depth_calls, pose_model_calls=tracker.pose_model_calls,
                                actions=dict(Counter(actions)), processed_shape=[result['height'], result['width']])
                 dump(directory/'metrics.json', metrics)
                 summary['rows'].append(metrics)
