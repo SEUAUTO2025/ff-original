@@ -17,20 +17,6 @@ class Policy:
     max_depth: float = 200.
 
 
-def merge_tracks(old_previous, old_current, new_previous, new_current):
-    """Keep old tracks first; append matches unique within one pixel at both ends."""
-    previous = list(old_previous)
-    current = list(old_current)
-    for p, q in zip(new_previous, new_current):
-        if previous and (np.any(np.linalg.norm(np.asarray(previous)-p, axis=1) <= 1.)
-                         or np.any(np.linalg.norm(np.asarray(current)-q, axis=1) <= 1.)):
-            continue
-        previous.append(p)
-        current.append(q)
-    return (np.asarray(previous, np.float32).reshape(-1, 2),
-            np.asarray(current, np.float32).reshape(-1, 2))
-
-
 class MetricRelay:
     def __init__(self, provider, policy):
         self.provider = provider
@@ -50,9 +36,8 @@ class MetricRelay:
         self.depth_calls += 1
         return depth, valid
 
-    def _anchor(self, frame, image, pose, depth, valid, index, uv=None):
-        if uv is None:
-            uv = corners(image, self.policy.max_corners)
+    def _anchor(self, frame, image, pose, depth, valid, index):
+        uv = corners(image, self.policy.max_corners)
         xyz, keep = sample_points(depth, valid, uv, frame.K)
         self.xyz = xyz
         self.last_uv = uv[keep]
@@ -86,13 +71,10 @@ class MetricRelay:
                     reason = 'low_coverage'
             refresh = due or ratio < self.policy.min_track_ratio or transform is None or coverage < self.policy.min_coverage
             if refresh:
-                # Reuse successful old LK matches; add up to max_corners new
-                # candidates without replacing or truncating the surviving set.
-                new_previous = corners(self.prev_gray, self.policy.max_corners)
-                new_current, bridge_ok = lk(self.prev_gray, current, new_previous)
-                previous_uv, current_uv = merge_tracks(
-                    self.last_uv[ok], tracked_uv,
-                    new_previous[bridge_ok], new_current[bridge_ok])
+                # New corners in the preceding image replenish the shrinking relay set.
+                previous_uv = corners(self.prev_gray, self.policy.max_corners)
+                current_uv, bridge_ok = lk(self.prev_gray, current, previous_uv)
+                previous_uv, current_uv = previous_uv[bridge_ok], current_uv[bridge_ok]
                 previous_xyz, depth_ok = sample_points(
                     self.prev_depth, self.prev_valid, previous_uv, self.prev_K)
                 # Locate CURRENT from PREVIOUS output depth, before predicting
@@ -103,9 +85,7 @@ class MetricRelay:
                     raise TrackingLost(f'frame {index}: previous-depth forward PnP failed ({len(previous_xyz)} matches; refresh={reason}); no fabricated pose')
                 pose = self.prev_pose @ np.linalg.inv(previous_to_current)
                 depth, valid = self._depth(frame)
-                # Preserve the merged tracks across the depth refresh. Only
-                # points without valid NEW depth are removed by _anchor.
-                self._anchor(frame, current, pose, depth, valid, index, uv=current_uv)
+                self._anchor(frame, current, pose, depth, valid, index)
                 action = 'anchor_'+reason
                 coverage = float(valid.mean())
             else:
