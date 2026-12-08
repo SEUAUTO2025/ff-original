@@ -1,6 +1,8 @@
 """A4: fresh metric depth at anchors; fixed 3D landmarks during 2D relay."""
 from dataclasses import dataclass
 import numpy as np
+import torch
+from concurrent.futures import ThreadPoolExecutor
 from .geometry import gray, corners, lk, pnp, sample_points, DepthProjector
 
 
@@ -15,6 +17,7 @@ class Policy:
     min_coverage: float = 0.
     max_corners: int = 300
     max_depth: float = 200.
+    parallel_refresh: bool = False
 
 
 class MetricRelay:
@@ -28,6 +31,38 @@ class MetricRelay:
         self.prev_pose = None
         self.prev_K = None
         self.depth_calls = 0
+        self.executor = None
+        if policy.parallel_refresh:
+            self.executor = ThreadPoolExecutor(max_workers=2)
+            self.streams = [torch.cuda.Stream(device=provider.device) for _ in range(2)]
+
+    def close(self):
+        if self.executor is not None:
+            self.executor.shutdown(wait=True)
+            self.executor = None
+
+    def _on_stream(self, stream, fn, *args):
+        with torch.cuda.device(self.provider.device), torch.cuda.stream(stream):
+            result = fn(*args)
+            stream.synchronize()
+            return result
+
+    def _refresh_predictions(self, frame, rgb, K):
+        args = (self.prev_rgb, rgb, self.prev_input_K, K)
+        if self.executor is None:
+            return self._depth(frame), self.fallback.predict(*args)
+        for stream in self.streams:
+            stream.wait_stream(torch.cuda.current_stream(self.provider.device))
+        depth = self.executor.submit(self._on_stream, self.streams[0], self._depth, frame)
+        pose = self.executor.submit(self._on_stream, self.streams[1], self.fallback.predict, *args)
+        try:
+            return depth.result(), pose.result()
+        finally:
+            # Do not let failed-frame work overlap the next frame or sequence.
+            for future in (depth, pose):
+                if not future.done():
+                    future.exception()
+
 
     def _depth(self, frame):
         depth, mask = self.provider.predict(frame)
@@ -76,9 +111,7 @@ class MetricRelay:
             refresh = due or ratio < self.policy.min_track_ratio or transform is None or coverage < self.policy.min_coverage
             if refresh:
                 # Every fresh depth frame also receives a learned pairwise pose.
-                depth, valid = self._depth(frame)
-                current_to_previous = self.fallback.predict(
-                    self.prev_rgb, rgb, self.prev_input_K, K)
+                (depth, valid), current_to_previous = self._refresh_predictions(frame, rgb, K)
                 self.pose_model_calls += 1
                 pose_source = 'vggt_mu'
                 action = 'refresh_'+reason

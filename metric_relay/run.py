@@ -106,6 +106,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                 state.finish('failed', 'Stopped on first tracking failure; remaining sequences were not attempted')
                 return 2
             state.update(progress=dict(done=done, total=total, completed_sequences=len(summary['rows']), failed_sequences=len(summary['failures'])))
+            tracker.close()
             del tracker
             torch.cuda.empty_cache()
         if summary['failures']:
