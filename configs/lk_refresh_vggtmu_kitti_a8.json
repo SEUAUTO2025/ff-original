@@ -20,7 +20,7 @@
     "min_coverage": 0.0,
     "max_corners": 300,
     "max_depth": 200.0,
-    "parallel_refresh": true
+    "parallel_refresh": false
   },
   "save_depth": false,
   "models": {

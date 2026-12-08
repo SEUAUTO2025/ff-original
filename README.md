@@ -6,7 +6,7 @@
 - 非刷新帧：上一帧到当前帧做 LK，保留固定锚点三维点，用正向 PnP 定位当前帧并重投影深度。
 - 锚龄到 4、累计保留率低于 50%、PnP 失败或深度覆盖率不足：预测当前帧新深度，并直接调用 VGGT-μ；不再尝试刷新帧的反向 PnP。
 - VGGT-μ 只输入上一帧和当前帧原始 RGB，数据集内参经其原生裁剪/缩放转换后作为焦距条件。将官方预测 scale 乘到外参平移，求 `T_previous_from_current = E_previous @ inverse(E_current)`，全局 C2W 为 `P_current = P_previous @ T_previous_from_current`。不使用真值或未来帧。
-- 刷新时 DP2 深度与 VGGT-μ 位姿通过两个工作线程和独立 CUDA stream 并行计算，两者均完成后才建立新锚点。配置 `policy.parallel_refresh` 控制此行为；设为 `false` 可恢复串行。模型保持驻留显存。
+- 刷新时默认串行执行 DP2 深度与 VGGT-μ 位姿预测，模型保持驻留显存。`policy.parallel_refresh=false`；并行实验实现保留为可选项。
 - 每次刷新后使用当前帧新深度重新选最多 300 个角点建立锚点，不保留新旧匹配并集；后续帧继续 LK + PnP。
 - 非刷新帧 PnP 门槛不变：至少 24 个内点、25% 内点比例、4×3 网格至少 4 格。模型异常会终止实验并记录失败。
 
