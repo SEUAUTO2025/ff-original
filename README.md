@@ -15,6 +15,8 @@ VGGT-μ 使用 `vggtmu==1.1.1`，官方 256 长边/16 patch 预处理、双帧 `
 /root/autodl-tmp/ff-original-env/bin/python -m metric_relay.run --config configs/lk_refresh_vggtmu_kitti.json --model depthpro2_l --sequences 01 02 --output /path/to/new-run --run-key unique-run
 ```
 
+A8 对照实验使用 `configs/lk_refresh_vggtmu_kitti_a8.json`，默认测试 KITTI 00–10；仅将锚龄改为 8，其他设置与 A4 相同。并行启动时为各实验指定独立的 `--output` 和 `--run-key`。
+
 配置位于上述 JSON；其他支持的深度模型为 `moge2_vitl`、`moge3_vitl`、`da3metric_large`。依赖目录 `/root/autodl-tmp/ff-pose-fallback-deps`，VGGT-μ 权重 `/root/autodl-tmp/ff-original-weights/vggtmu.pt`。
 
 逐帧日志记录 `pose_source`、`pose_model_calls` 和 `refresh_*` 原因。完整序列采用 Sim(3) 对齐，报告 ATE、平移/旋转 RPE RMSE。以下为历史版本说明。
