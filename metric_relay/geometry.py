@@ -62,7 +62,7 @@ def pnp(points, uv, K, shape, seed=42):
         if not ok or ids is None:
             return None, 0
         ix = ids[:, 0]; n = len(ix)
-        if n < max(24, .25 * len(X)):
+        if n < 24:
             return None, n
         h, w = shape
         cells = (q[ix, 0] * 4 / w).astype(int) + 4 * (q[ix, 1] * 3 / h).astype(int)
