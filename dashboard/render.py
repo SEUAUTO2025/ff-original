@@ -24,7 +24,7 @@ def main():
     data = json.loads((source/'summary.json').read_text())
     state = json.loads((source/'state.json').read_text())
     retention = data.get('parameters', {}).get('policy', {}).get('min_track_ratio')
-    retention_note = '' if retention is None else f' | LK retention {retention:.0%}'
+    retention_note = '' if retention is None else f' | retention {retention:.0%}'
     dataset = data.get('parameters', {}).get('dataset', 'kitti')
     sequences = data['expected_sequences']
     rows = {row['sequence']: row for row in data['rows']}
@@ -52,7 +52,7 @@ def main():
         ax.set_ylim(0, max([rows[s][key] for s in sequences if s in rows], default=1)*1.15 or 1)
         if not rows:
             ax.text(.5, .5, 'Waiting for completed sequences', ha='center', transform=ax.transAxes)
-    fig.suptitle(data['model']+' | A4 LK/PnP'+retention_note+' | Sim(3) | '+str(len(rows))+'/'+str(len(sequences))+
+    fig.suptitle(data['model']+' | A4 '+data.get('parameters', {}).get('policy', {}).get('flow_method', 'lk')+'/PnP'+retention_note+' | Sim(3) | '+str(len(rows))+'/'+str(len(sequences))+
                  ('\n'+common_note if common_note else ''), fontsize=11)
     svg = dest/'metrics.svg'; fig.savefig(svg); plt.close(fig)
     # The interactive chart uses the same values, order, units and colours as the SVG.
@@ -73,7 +73,7 @@ table{border-collapse:collapse;width:100%;background:white;margin-top:18px}td,th
 <div class="charts" id="charts"></div><img id="static" src="data:image/svg+xml;base64,__SVG__"><div class="tip" id="tip"></div>
 <div id="failures"></div><table id="table"></table><script>
 const P=__DATA__, D=P.data, retention=D.parameters?.policy?.min_track_ratio;
-document.getElementById('title').textContent=D.model+' · '+(D.parameters?.dataset||'kitti')+' A4'+(retention===undefined?'':' · LK retention '+(retention*100).toFixed(0)+'%');
+document.getElementById('title').textContent=D.model+' · '+(D.parameters?.dataset||'kitti')+' A4'+(retention===undefined?'':' · retention '+(retention*100).toFixed(0)+'%');
 document.getElementById('status').textContent=P.state.status+' — '+P.state.summary;
 if(P.common)document.getElementById('common').textContent='共同完整成功序列（'+P.common.sequences.join(', ')+
  '）等权平均，仅代表该子集：'+P.metrics.map(([k,label])=>label+' = '+P.common.metrics[k].toFixed(6)).join(' | ');

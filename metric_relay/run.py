@@ -40,13 +40,17 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
         summary['parameter_count'] = provider.parameter_count
         dump(output/'summary.json', summary)
         policy = Policy(**config.get('policy', {}))
+        matcher = None
+        if policy.flow_method == 'loma_b':
+            from .loma_matcher import LoMaMatcher
+            matcher = LoMaMatcher()
         dump(output/'run_config.json', dict(model=model_name, model_config=config['models'][model_name],
                                           policy=asdict(policy), sequences=selected, max_frames=max_frames))
         datasets = [(seq, open_sequence(config, seq, max_frames)) for seq in selected]
         total = sum(len(data) for _, data in datasets)
         done = 0
         for sequence, data in datasets:
-            tracker = MetricRelay(provider, policy)
+            tracker = MetricRelay(provider, policy, matcher)
             directory = output/sequence; directory.mkdir(exist_ok=True)
             poses, actions, records = [], [], []
             failure = None

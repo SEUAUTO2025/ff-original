@@ -34,11 +34,15 @@ def merge_tracks(old_previous, old_current, new_previous, new_current):
 
 
 class MetricRelay:
-    def __init__(self, provider, policy):
+    def __init__(self, provider, policy, matcher=None):
         self.provider = provider
         self.policy = policy
-        if policy.flow_method not in ('lk', 'berlof'):
-            raise ValueError('flow_method must be lk or berlof')
+        if policy.flow_method not in ('lk', 'berlof', 'loma_b'):
+            raise ValueError('flow_method must be lk, berlof or loma_b')
+        self.matcher = matcher
+        if policy.flow_method == 'loma_b' and matcher is None:
+            raise ValueError('LoMa-B requires a shared matcher')
+        self.prev_features = None
         self.anchor_id = -1
         self.prev_gray = None
         self.prev_pose = None
@@ -47,6 +51,8 @@ class MetricRelay:
         self.depth_calls = 0
 
     def _track(self, current, K, uv, anchor_xyz=None):
+        if self.matcher is not None:
+            return self.matcher.track(self.prev_features, self.current_features, uv)
         initial = None
         if self.policy.motion_guided_lk and self.older_pose is not None:
             # Equal-step constant camera motion, using emitted C2W poses only.
@@ -96,6 +102,8 @@ class MetricRelay:
     def step(self, rgb, K, index):
         frame = self.provider.prepare(rgb, K)
         current = gray(frame.rgb)
+        if self.matcher is not None:
+            self.current_features = self.matcher.prepare(frame.rgb)
         if self.prev_gray is None:
             depth, valid = self._depth(frame)
             pose = np.eye(4)
@@ -143,6 +151,8 @@ class MetricRelay:
                 pose = self.anchor_pose @ np.linalg.inv(transform)
                 self.ids, self.last_uv = ids, tracked_uv
                 action = 'relay'
+        if self.matcher is not None:
+            self.prev_features = self.current_features
         self.prev_gray = current
         self.older_pose = None if self.prev_pose is None else self.prev_pose.copy()
         self.prev_pose = pose.copy()
