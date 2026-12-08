@@ -13,7 +13,7 @@ class Policy:
     anchor_age: int = 4
     min_track_ratio: float = .5
     min_coverage: float = 0.
-    max_corners: int = 600
+    max_corners: int = 300
     max_depth: float = 200.
 
 
