@@ -15,6 +15,7 @@ class Policy:
     min_coverage: float = 0.
     max_corners: int = 300
     max_depth: float = 200.
+    motion_guided_lk: bool = False
 
 
 def merge_tracks(old_previous, old_current, new_previous, new_current):
@@ -38,8 +39,34 @@ class MetricRelay:
         self.anchor_id = -1
         self.prev_gray = None
         self.prev_pose = None
+        self.older_pose = None
         self.prev_K = None
         self.depth_calls = 0
+
+    def _track(self, current, K, uv, anchor_xyz=None):
+        initial = None
+        if self.policy.motion_guided_lk and self.older_pose is not None:
+            # Equal-step constant camera motion, using emitted C2W poses only.
+            predicted_pose = self.prev_pose @ np.linalg.solve(self.older_pose, self.prev_pose)
+            if anchor_xyz is None:
+                xyz, keep = sample_points(self.prev_depth, self.prev_valid, uv, self.prev_K)
+                source_pose = self.prev_pose
+            else:
+                xyz = anchor_xyz
+                keep = np.ones(len(uv), bool)
+                source_pose = self.anchor_pose
+            T = np.linalg.solve(predicted_pose, source_pose)
+            points = xyz @ T[:3, :3].T + T[:3, 3]
+            pixels = points @ K.T
+            with np.errstate(divide='ignore', invalid='ignore'):
+                guess = pixels[:, :2] / pixels[:, 2:]
+            h, w = current.shape
+            good = (np.isfinite(guess).all(1) & (points[:, 2] > 1e-5)
+                    & (guess[:, 0] > 1) & (guess[:, 0] < w-2)
+                    & (guess[:, 1] > 1) & (guess[:, 1] < h-2))
+            initial = uv.copy()
+            initial[np.flatnonzero(keep)[good]] = guess[good]
+        return lk(self.prev_gray, current, uv, initial=initial)
 
     def _depth(self, frame):
         depth, mask = self.provider.predict(frame)
@@ -72,7 +99,7 @@ class MetricRelay:
             action, ratio, inliers, coverage = 'initial', 1., 0, float(valid.mean())
         else:
             due = index-self.anchor_id >= self.policy.anchor_age
-            uv, ok = lk(self.prev_gray, current, self.last_uv)
+            uv, ok = self._track(current, frame.K, self.last_uv, self.xyz[self.ids])
             ids, tracked_uv = self.ids[ok], uv[ok]
             ratio = len(ids)/max(1, self.initial_count)
             transform, inliers = None, 0
@@ -89,7 +116,7 @@ class MetricRelay:
                 # Reuse successful old LK matches; add up to max_corners new
                 # candidates without replacing or truncating the surviving set.
                 new_previous = corners(self.prev_gray, self.policy.max_corners)
-                new_current, bridge_ok = lk(self.prev_gray, current, new_previous)
+                new_current, bridge_ok = self._track(current, frame.K, new_previous)
                 previous_uv, current_uv = merge_tracks(
                     self.last_uv[ok], tracked_uv,
                     new_previous[bridge_ok], new_current[bridge_ok])
@@ -113,6 +140,7 @@ class MetricRelay:
                 self.ids, self.last_uv = ids, tracked_uv
                 action = 'relay'
         self.prev_gray = current
+        self.older_pose = None if self.prev_pose is None else self.prev_pose.copy()
         self.prev_pose = pose.copy()
         self.prev_K = frame.K.copy()
         self.prev_depth = depth.detach().cpu().numpy() if hasattr(depth, 'detach') else depth

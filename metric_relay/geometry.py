@@ -12,14 +12,16 @@ def corners(image, maximum=600):
     return np.empty((0, 2), np.float32) if xy is None else xy[:, 0]
 
 
-def lk(previous, current, xy):
+def lk(previous, current, xy, initial=None):
     if previous.shape != current.shape:
         raise ValueError('LK images must have the same processed geometry')
     if len(xy) == 0:
         return np.empty((0, 2), np.float32), np.zeros(0, bool)
     end, status, error = cv2.calcOpticalFlowPyrLK(
         previous, current, np.ascontiguousarray(xy, dtype=np.float32).reshape(-1, 1, 2),
-        None, winSize=(21, 21), maxLevel=3, criteria=(3, 18, .02))
+        None if initial is None else np.ascontiguousarray(initial, dtype=np.float32).reshape(-1, 1, 2),
+        winSize=(21, 21), maxLevel=3, criteria=(3, 18, .02),
+        flags=cv2.OPTFLOW_USE_INITIAL_FLOW if initial is not None else 0)
     if end is None:
         return np.zeros_like(xy), np.zeros(len(xy), bool)
     h, w = current.shape
@@ -62,7 +64,7 @@ def pnp(points, uv, K, shape, seed=42):
         if not ok or ids is None:
             return None, 0
         ix = ids[:, 0]; n = len(ix)
-        if n < 24:
+        if n < max(24, .25 * len(X)):
             return None, n
         h, w = shape
         cells = (q[ix, 0] * 4 / w).astype(int) + 4 * (q[ix, 1] * 3 / h).astype(int)

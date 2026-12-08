@@ -10,7 +10,8 @@
     "min_track_ratio": 0.5,
     "min_coverage": 0.0,
     "max_corners": 300,
-    "max_depth": 200.0
+    "max_depth": 200.0,
+    "motion_guided_lk": true
   },
   "save_depth": false,
   "models": {

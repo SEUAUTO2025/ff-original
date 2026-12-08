@@ -1,6 +1,6 @@
 # depth-a4-pnp+：刷新帧正向 PnP
 
-本轮恢复新旧轨迹并集：保留旧 LK 匹配，追加最多 300 个新候选的成功匹配，旧轨迹优先、任一端 1 像素去重。总点数可以超过 300；刷新后的新锚点沿用并集，仅过滤新深度无效点。PnP 不再要求内点比例达到 25%，仍要求至少 24 个内点、覆盖 4×3 网格中至少 4 格，且通过 LM 后重投影与正深度检查。A4、50% 累计 LK 保留率和首次失败即停不变。
+本轮保留300候选点新旧轨迹并集，恢复PnP至少24内点且内点比例至少25%的门槛。启用 Motion-guided LK：用最近两帧已输出C2W位姿做匀速外推，再投影三维点生成LK初值。其他LK和PnP门槛、A4、50%累计保留率均保持不变。
 
 从 ff-original/metric-depth-a4 的 b4ca2e3 派生，非刷新帧仍使用固定锚点三维点。刷新帧改用上一帧输出深度正向定位，再刷新当前深度供后续帧使用。反投影仍用于建立三维点，删除的是反向 PnP。
 
@@ -126,3 +126,10 @@ MoGe 的额外依赖使用其官方固定版本：`utils3d-moge@62f09d5850948556
 四个模型的评测尝试全部结束后，另行汇总共同完整成功的序列，并通过 `comparison.json` 提供三指标的序列等权均值。图中明确标为共同成功子集，不能视为完整 00–10 的均值。该汇总按模型 `run_key` 匹配，旧运行的比较不会显示到新运行上。
 
 `dashboard/collect.py` 只读采集服务器 JSON/日志，使用本机独立加密凭据与固定 SSH 主机密钥；凭据不在仓库中。`dashboard/render.py` 接收 `--input-dir` 和 `--output-dir`。本机绘图依赖见 `dashboard/requirements.lock.txt`。看板打开时默认每 600 秒更新，关闭网页后不自动采集；可手动刷新。采集及绘图不会启动或停止实验。
+
+## Motion-guided LK 来源与适配
+参考 VINS-Fusion 的 [predictPtsInNextFrame](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/master/vins_estimator/src/estimator/estimator.cpp#L1369) 匀速位姿预测和 [setPrediction / trackImage](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/master/vins_estimator/src/featureTracker/feature_tracker.cpp#L108) 投影初值机制；本仓库 experiments/relay_round1/shared.py 的 lk 已有可传 initial 的 OpenCV 调用方式。这里是适配现有 NumPy 跟踪器的实现，不是移植 VINS 的完整 VIO 流程，也不引入 IMU、滑窗优化或其额外筛选。
+
+设最近两帧输出位姿为 P_older、P_previous（均为C2W），预测 P_current = P_previous @ inverse(P_older) @ P_previous。旧轨迹的锚点三维点通过 inverse(P_current) @ P_anchor 投影；新候选角点由上一帧输出深度反投影，再通过 inverse(P_current) @ P_previous 投影。全程只使用历史预测位姿，不使用当前真值或未来帧。
+
+投影位置传入 calcOpticalFlowPyrLK 的 nextPts 并开启 OPTFLOW_USE_INITIAL_FLOW；金字塔仍为 maxLevel=3，窗口21×21，原误差与边界筛选不变。首个帧间匹配因没有两帧位姿而使用普通LK；深度缺失、投影到相机后方或图外的点回退同像素位置初值，不因此直接丢点。序列内按等间隔帧处理，当前KITTI为stride 1。可通过 policy.motion_guided_lk=false 做同代码无引导对照。
