@@ -1,6 +1,6 @@
 # depth-a4-pnp+：刷新帧正向 PnP
 
-本轮保留300候选点新旧轨迹并集，恢复PnP至少24内点且内点比例至少25%的门槛。启用 Motion-guided LK：用最近两帧已输出C2W位姿做匀速外推，再投影三维点生成LK初值。其他LK和PnP门槛、A4、50%累计保留率均保持不变。
+本轮使用 BERLOF（OpenCV 稀疏 RLOF 的 ST_BILINEAR 求解器与鲁棒 M-estimator），保留300候选点新旧并集、A4、50%累计保留率和PnP至少24内点且比例至少25%的条件。配置 flow_method=berlof、motion_guided_lk=false。
 
 从 ff-original/metric-depth-a4 的 b4ca2e3 派生，非刷新帧仍使用固定锚点三维点。刷新帧改用上一帧输出深度正向定位，再刷新当前深度供后续帧使用。反投影仍用于建立三维点，删除的是反向 PnP。
 
@@ -133,3 +133,16 @@ MoGe 的额外依赖使用其官方固定版本：`utils3d-moge@62f09d5850948556
 设最近两帧输出位姿为 P_older、P_previous（均为C2W），预测 P_current = P_previous @ inverse(P_older) @ P_previous。旧轨迹的锚点三维点通过 inverse(P_current) @ P_anchor 投影；新候选角点由上一帧输出深度反投影，再通过 inverse(P_current) @ P_previous 投影。全程只使用历史预测位姿，不使用当前真值或未来帧。
 
 投影位置传入 calcOpticalFlowPyrLK 的 nextPts 并开启 OPTFLOW_USE_INITIAL_FLOW；金字塔仍为 maxLevel=3，窗口21×21，原误差与边界筛选不变。首个帧间匹配因没有两帧位姿而使用普通LK；深度缺失、投影到相机后方或图外的点回退同像素位置初值，不因此直接丢点。序列内按等间隔帧处理，当前KITTI为stride 1。可通过 policy.motion_guided_lk=false 做同代码无引导对照。
+
+## BERLOF 适配与环境
+BERLOF 对应 Senst 等 ICIP 2013 的 Robust Local Optical Flow Estimation using Bilinear Equations for Sparse Motion Estimation。作者 [RLOFLib](https://github.com/tsenst/RLOFLib) 指向 OpenCV contrib 开源实现；[ST_BILINEAR](https://github.com/opencv/opencv_contrib/blob/4.x/modules/optflow/include/opencv2/optflow/rlofflow.hpp) 明确引用 Senst2013。本实验是该公开实现的CPU稀疏跟踪适配，不声称逐项复现KITTI榜单的2013旧GPU程序。
+
+使用 ST_BILINEAR、SR_FIXED、M-estimator（官方sigma=3.2/7）、21像素窗口、maxLevel=3、maxIteration=18。关闭后续2016版本的illumination/global-motion模块，关闭历史位姿初值；以1像素前后向一致性误差筛选匹配。RLOF返回的error是前后向误差，不使用LK的32灰度误差阈值。status、有限值和图像边界也参与筛选。配置恢复 flow_method=lk 可以继续使用原LK；motion_guided_lk控制位姿引导。
+
+独立依赖目录避免覆盖旧实验的OpenCV（同为5.1.0.95）：
+```bash
+/root/autodl-tmp/ff-original-env/bin/python -m pip install --no-deps \
+ --target /root/autodl-tmp/ff-berlof-deps -r requirements.berlof.txt
+export PYTHONPATH=/root/autodl-tmp/ff-berlof-deps
+```
+然后运行本文的 metric_relay.run 命令，指定新的输出目录和run-key。仅安装一种OpenCV包的新环境可直接安装opencv-contrib-python-headless来替代基础opencv-python-headless。

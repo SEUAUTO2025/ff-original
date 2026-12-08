@@ -11,7 +11,8 @@
     "min_coverage": 0.0,
     "max_corners": 300,
     "max_depth": 200.0,
-    "motion_guided_lk": true
+    "motion_guided_lk": false,
+    "flow_method": "berlof"
   },
   "save_depth": false,
   "models": {

@@ -1,7 +1,7 @@
 """A4: fresh metric depth at anchors; fixed 3D landmarks during 2D relay."""
 from dataclasses import dataclass
 import numpy as np
-from .geometry import gray, corners, lk, pnp, sample_points, DepthProjector
+from .geometry import gray, corners, lk, berlof, pnp, sample_points, DepthProjector
 
 
 class TrackingLost(RuntimeError):
@@ -16,6 +16,7 @@ class Policy:
     max_corners: int = 300
     max_depth: float = 200.
     motion_guided_lk: bool = False
+    flow_method: str = 'lk'
 
 
 def merge_tracks(old_previous, old_current, new_previous, new_current):
@@ -36,6 +37,8 @@ class MetricRelay:
     def __init__(self, provider, policy):
         self.provider = provider
         self.policy = policy
+        if policy.flow_method not in ('lk', 'berlof'):
+            raise ValueError('flow_method must be lk or berlof')
         self.anchor_id = -1
         self.prev_gray = None
         self.prev_pose = None
@@ -66,7 +69,8 @@ class MetricRelay:
                     & (guess[:, 1] > 1) & (guess[:, 1] < h-2))
             initial = uv.copy()
             initial[np.flatnonzero(keep)[good]] = guess[good]
-        return lk(self.prev_gray, current, uv, initial=initial)
+        flow = berlof if self.policy.flow_method == 'berlof' else lk
+        return flow(self.prev_gray, current, uv, initial=initial)
 
     def _depth(self, frame):
         depth, mask = self.provider.predict(frame)

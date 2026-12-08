@@ -39,6 +39,37 @@ def backproject(uv, depth, K):
     return (rays * (np.asarray(depth) / rays[:, 2])[:, None]).astype(np.float32)
 
 
+def berlof(previous, current, xy, initial=None):
+    """OpenCV RLOF with the Senst2013 bilinear solver and robust M-estimator."""
+    if previous.shape != current.shape:
+        raise ValueError('RLOF images must have the same processed geometry')
+    if len(xy) == 0:
+        return np.empty((0, 2), np.float32), np.zeros(0, bool)
+    param = cv2.optflow.RLOFOpticalFlowParameter_create()
+    param.setSolverType(cv2.optflow.ST_BILINEAR)
+    param.setSupportRegionType(cv2.optflow.SR_FIXED)
+    param.setUseMEstimator(True)
+    param.setUseIlluminationModel(False)
+    param.setUseGlobalMotionPrior(False)
+    param.setLargeWinSize(21)
+    param.setMaxLevel(3)
+    param.setMaxIteration(18)
+    param.setUseInitialFlow(initial is not None)
+    points = np.ascontiguousarray(xy, np.float32).reshape(1, -1, 2)
+    seed = points.copy() if initial is None else np.ascontiguousarray(initial, np.float32).reshape(1, -1, 2)
+    end, status, error = cv2.optflow.calcOpticalFlowSparseRLOF(
+        previous, current, points, seed, rlofParam=param, forwardBackwardThreshold=1.)
+    if end is None:
+        return np.zeros_like(xy), np.zeros(len(xy), bool)
+    uv = end.reshape(-1, 2)
+    h, w = current.shape
+    valid = ((status.reshape(-1) > 0) & np.isfinite(error.reshape(-1))
+             & (error.reshape(-1) <= 1.) & np.isfinite(uv).all(1)
+             & (uv[:, 0] > 1) & (uv[:, 0] < w-2)
+             & (uv[:, 1] > 1) & (uv[:, 1] < h-2))
+    return uv, valid
+
+
 def sample_points(depth, valid, uv, K):
     h, w = depth.shape
     ij = np.rint(uv).astype(int)
