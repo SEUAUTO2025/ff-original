@@ -40,13 +40,15 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
         summary['parameter_count'] = provider.parameter_count
         dump(output/'summary.json', summary)
         policy = Policy(**config.get('policy', {}))
+        from .pose_fallback import VGGTMuFallback
+        fallback = VGGTMuFallback(config['pose_fallback'], config.get('device', 'cuda'))
         dump(output/'run_config.json', dict(model=model_name, model_config=config['models'][model_name],
-                                          policy=asdict(policy), sequences=selected, max_frames=max_frames))
+                                          policy=asdict(policy), pose_fallback=config['pose_fallback'], sequences=selected, max_frames=max_frames))
         datasets = [(seq, open_sequence(config, seq, max_frames)) for seq in selected]
         total = sum(len(data) for _, data in datasets)
         done = 0
         for sequence, data in datasets:
-            tracker = MetricRelay(provider, policy)
+            tracker = MetricRelay(provider, policy, fallback)
             directory = output/sequence; directory.mkdir(exist_ok=True)
             poses, actions, records = [], [], []
             failure = None
@@ -60,7 +62,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                         failure = str(exc)
                         break
                     poses.append(result['pose']); actions.append(result['action'])
-                    row = {k: result[k] for k in ('action', 'anchor_id', 'track_ratio', 'inliers', 'coverage', 'depth_calls', 'height', 'width')}
+                    row = {k: result[k] for k in ('action', 'anchor_id', 'track_ratio', 'inliers', 'coverage', 'depth_calls', 'height', 'width', 'pose_source', 'fallback_calls')}
                     row['frame'] = index
                     log.write(json.dumps(row)+'\n')
                     if index % 20 == 0:
@@ -82,7 +84,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                 metrics, aligned = score(prediction, gt)
                 np.save(directory/'poses_aligned.npy', aligned)
                 np.save(directory/'poses_gt.npy', gt)
-                metrics.update(sequence=sequence, depth_calls=tracker.depth_calls,
+                metrics.update(sequence=sequence, depth_calls=tracker.depth_calls, fallback_calls=tracker.fallback_calls,
                                actions=dict(Counter(actions)), processed_shape=[result['height'], result['width']])
                 dump(directory/'metrics.json', metrics)
                 summary['rows'].append(metrics)

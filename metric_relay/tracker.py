@@ -5,7 +5,7 @@ from .geometry import gray, corners, lk, pnp, sample_points, DepthProjector
 
 
 class TrackingLost(RuntimeError):
-    """A fresh depth cannot replace missing cross-frame correspondences."""
+    """Tracking cannot continue after a terminal pose estimation failure."""
 
 
 @dataclass
@@ -17,24 +17,12 @@ class Policy:
     max_depth: float = 200.
 
 
-def merge_tracks(old_previous, old_current, new_previous, new_current):
-    """Keep old tracks first; append matches unique within one pixel at both ends."""
-    previous = list(old_previous)
-    current = list(old_current)
-    for p, q in zip(new_previous, new_current):
-        if previous and (np.any(np.linalg.norm(np.asarray(previous)-p, axis=1) <= 1.)
-                         or np.any(np.linalg.norm(np.asarray(current)-q, axis=1) <= 1.)):
-            continue
-        previous.append(p)
-        current.append(q)
-    return (np.asarray(previous, np.float32).reshape(-1, 2),
-            np.asarray(current, np.float32).reshape(-1, 2))
-
-
 class MetricRelay:
-    def __init__(self, provider, policy):
+    def __init__(self, provider, policy, fallback):
         self.provider = provider
         self.policy = policy
+        self.fallback = fallback
+        self.fallback_calls = 0
         self.anchor_id = -1
         self.prev_gray = None
         self.prev_pose = None
@@ -50,9 +38,8 @@ class MetricRelay:
         self.depth_calls += 1
         return depth, valid
 
-    def _anchor(self, frame, image, pose, depth, valid, index, uv=None):
-        if uv is None:
-            uv = corners(image, self.policy.max_corners)
+    def _anchor(self, frame, image, pose, depth, valid, index):
+        uv = corners(image, self.policy.max_corners)
         xyz, keep = sample_points(depth, valid, uv, frame.K)
         self.xyz = xyz
         self.last_uv = uv[keep]
@@ -65,7 +52,9 @@ class MetricRelay:
     def step(self, rgb, K, index):
         frame = self.provider.prepare(rgb, K)
         current = gray(frame.rgb)
+        pose_source = 'pnp'
         if self.prev_gray is None:
+            pose_source = 'initial'
             depth, valid = self._depth(frame)
             pose = np.eye(4)
             self._anchor(frame, current, pose, depth, valid, index)
@@ -86,38 +75,38 @@ class MetricRelay:
                     reason = 'low_coverage'
             refresh = due or ratio < self.policy.min_track_ratio or transform is None or coverage < self.policy.min_coverage
             if refresh:
-                # Reuse successful old LK matches; add up to max_corners new
-                # candidates without replacing or truncating the surviving set.
-                new_previous = corners(self.prev_gray, self.policy.max_corners)
-                new_current, bridge_ok = lk(self.prev_gray, current, new_previous)
-                previous_uv, current_uv = merge_tracks(
-                    self.last_uv[ok], tracked_uv,
-                    new_previous[bridge_ok], new_current[bridge_ok])
-                previous_xyz, depth_ok = sample_points(
-                    self.prev_depth, self.prev_valid, previous_uv, self.prev_K)
-                # Locate CURRENT from PREVIOUS output depth, before predicting
-                # new depth. New current depth is only used by subsequent frames.
-                previous_to_current, inliers = pnp(
-                    previous_xyz, current_uv[depth_ok], frame.K, current.shape, 42+index)
-                if previous_to_current is None:
-                    raise TrackingLost(f'frame {index}: previous-depth forward PnP failed ({len(previous_xyz)} matches; refresh={reason}); no fabricated pose')
-                pose = self.prev_pose @ np.linalg.inv(previous_to_current)
+                # Fresh current depth supplies CURRENT 3D; previous pixels are 2D.
                 depth, valid = self._depth(frame)
-                # Preserve the merged tracks across the depth refresh. Only
-                # points without valid NEW depth are removed by _anchor.
-                self._anchor(frame, current, pose, depth, valid, index, uv=current_uv)
-                action = 'anchor_'+reason
+                previous_uv = corners(self.prev_gray, self.policy.max_corners)
+                current_uv, bridge_ok = lk(self.prev_gray, current, previous_uv)
+                current_xyz, depth_ok = sample_points(
+                    depth, valid, current_uv[bridge_ok], frame.K)
+                current_to_previous, inliers = pnp(
+                    current_xyz, previous_uv[bridge_ok][depth_ok], self.prev_K,
+                    self.prev_gray.shape, 42+index)
+                if current_to_previous is None:
+                    current_to_previous = self.fallback.predict(
+                        self.prev_rgb, rgb, self.prev_input_K, K)
+                    self.fallback_calls += 1
+                    pose_source = 'vggt_mu'
+                    action = 'fallback_'+reason
+                else:
+                    action = 'anchor_'+reason
+                pose = self.prev_pose @ current_to_previous
+                # Start a new set of current-frame corners after every refresh.
+                self._anchor(frame, current, pose, depth, valid, index)
                 coverage = float(valid.mean())
             else:
                 pose = self.anchor_pose @ np.linalg.inv(transform)
                 self.ids, self.last_uv = ids, tracked_uv
                 action = 'relay'
+        self.prev_rgb = rgb.copy()
+        self.prev_input_K = np.array(K, copy=True)
         self.prev_gray = current
         self.prev_pose = pose.copy()
         self.prev_K = frame.K.copy()
-        self.prev_depth = depth.detach().cpu().numpy() if hasattr(depth, 'detach') else depth
-        self.prev_valid = valid.detach().cpu().numpy() if hasattr(valid, 'detach') else valid
         return dict(pose=pose, depth=depth, valid=valid, K=frame.K,
                     action=action, anchor_id=self.anchor_id, track_ratio=ratio,
                     inliers=inliers, coverage=coverage, depth_calls=self.depth_calls,
+                    pose_source=pose_source, fallback_calls=self.fallback_calls,
                     height=current.shape[0], width=current.shape[1])

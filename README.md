@@ -1,3 +1,25 @@
+# LK + reverse PnP + VGGT-μ fallback
+
+本分支 `lk-reverse-pnp-pose-fallback` 从普通 LK 的 300 点版本 `603241d` 新建。四个单目深度模型保持各自原生预处理，几何计算使用数据集内参；A4、累计保留率 50%、最多 300 个角点。
+
+- 非刷新帧：上一帧到当前帧做 LK，保留固定锚点三维点，用正向 PnP 定位当前帧并重投影深度。
+- 刷新帧：先预测当前帧新深度。上一帧重新选最多 300 个角点，LK 匹配到当前帧；用当前深度反投影得到当前三维点，对应上一帧二维点，解反向 `T_previous_from_current`。全局 C2W 为 `P_current = P_previous @ T_previous_from_current`。
+- PnP 未通过检查：只输入上一帧和当前帧原始 RGB，调用官方 VGGT-μ，相机内参按其原生裁剪/缩放转换并作为焦距条件。将官方预测 scale 乘到外参平移，再计算 `E_previous @ inverse(E_current)`；不使用真值、未来帧或单位长度替代预测尺度。
+- 每次刷新后，无论反向 PnP 还是模型回退，都使用本帧新深度重新选点建立锚点，不保留新旧匹配并集。
+- PnP 原门槛不变：至少 24 个内点、至少 25% 内点比例、4×3 网格至少 4 格；保留原有重投影与正深度检查。PnP 失败触发回退，不终止正常实验；模型异常仍明确报错。
+
+VGGT-μ 使用 `vggtmu==1.1.1`，官方 256 长边/16 patch 预处理（含宽高比裁剪），双帧 `predict` 与默认 pose averaging。它自己的输入尺寸与深度模型分开处理。此轮按用户确认暂不测试 Reloc3r-512。
+
+```sh
+/root/autodl-tmp/ff-original-env/bin/python -m metric_relay.run --config configs/lk_reverse_pnp_vggtmu_kitti.json --model depthpro2_l --output /path/to/new-run --run-key unique-run
+```
+
+其他模型为 `moge2_vitl`、`moge3_vitl`、`da3metric_large`。唯一实验配置见上面的 JSON。模型依赖隔离于 `/root/autodl-tmp/ff-pose-fallback-deps`（`pip install --no-deps --target <dir> vggtmu==1.1.1`），权重 `/root/autodl-tmp/ff-original-weights/vggtmu.pt` 来自 https://github.com/davnords/storage/releases/download/vggtmu-v1.0/vggtmu.pt 。
+
+逐帧日志记录 `pose_source`、`fallback_calls` 和刷新原因。结果仍为完整序列 Sim(3) 对齐后的 ATE、平移/旋转 RPE RMSE；不能用此口径证明绝对尺度准确。以下为历史版本说明。
+
+---
+
 # depth-a4-pnp+
 
 本分支保留非刷新帧的固定锚点三维点 PnP；刷新帧用上一帧输出深度正向 PnP 定位，随后预测当前新深度并建立新锚点供后续帧使用。配置 `configs/depth_a4_pnp_plus_kitti.json`：A4、50%、KITTI 01/02、首次跟踪失败立即停止。详见 [运行说明](METRIC_DEPTH_A4.md)。
