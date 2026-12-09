@@ -18,6 +18,7 @@ class Policy:
     max_corners: int = 300
     max_depth: float = 200.
     parallel_refresh: bool = False
+    tracking_backend: str = "cpu"
 
 
 class MetricRelay:
@@ -25,6 +26,12 @@ class MetricRelay:
         self.provider = provider
         self.policy = policy
         self.fallback = fallback
+        self.cuda_tracking = None
+        if policy.tracking_backend == "cuda":
+            from .cuda_tracking import CudaTracking
+            self.cuda_tracking = CudaTracking(policy.max_corners, provider.device)
+        elif policy.tracking_backend != "cpu":
+            raise ValueError("Unknown tracking backend: " + policy.tracking_backend)
         self.pose_model_calls = 0
         self.anchor_id = -1
         self.prev_gray = None
@@ -76,7 +83,7 @@ class MetricRelay:
         return depth, valid
 
     def _anchor(self, frame, image, pose, depth, valid, index):
-        uv = corners(image, self.policy.max_corners)
+        uv = self.cuda_tracking.corners() if self.cuda_tracking is not None else corners(image, self.policy.max_corners)
         xyz, keep = sample_points(depth, valid, uv, frame.K)
         self.xyz = xyz
         self.last_uv = uv[keep]
@@ -92,6 +99,8 @@ class MetricRelay:
             torch.compiler.cudagraph_mark_step_begin()
         frame = self.provider.prepare(rgb, K)
         current = gray(frame.rgb)
+        if self.cuda_tracking is not None:
+            self.cuda_tracking.set_frame(current)
         pose_source = 'pnp'
         if self.prev_gray is None:
             pose_source = 'initial'
@@ -101,7 +110,7 @@ class MetricRelay:
             action, ratio, inliers, coverage = 'initial', 1., 0, float(valid.float().mean())
         else:
             due = index-self.anchor_id >= self.policy.anchor_age
-            uv, ok = lk(self.prev_gray, current, self.last_uv)
+            uv, ok = self.cuda_tracking.lk(self.last_uv) if self.cuda_tracking is not None else lk(self.prev_gray, current, self.last_uv)
             ids, tracked_uv = self.ids[ok], uv[ok]
             ratio = len(ids)/max(1, self.initial_count)
             transform, inliers = None, 0

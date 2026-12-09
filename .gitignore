@@ -8,3 +8,5 @@ runs/
 *.pth
 *.safetensors
 *.log
+
+metric_relay/_opencv_cuda*.so

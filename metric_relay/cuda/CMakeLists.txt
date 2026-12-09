@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.18)
+project(metric_relay_cuda LANGUAGES CXX)
+find_package(Python3 REQUIRED COMPONENTS Interpreter Development.Module)
+find_package(OpenCV REQUIRED COMPONENTS core cudaimgproc cudafeatures2d cudaoptflow)
+execute_process(COMMAND "${Python3_EXECUTABLE}" -c "import torch; print(torch.__path__[0] + '/include')"
+                OUTPUT_VARIABLE TORCH_HEADERS OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+Python3_add_library(_opencv_cuda MODULE WITH_SOABI opencv_cuda.cpp)
+target_compile_features(_opencv_cuda PRIVATE cxx_std_17)
+target_include_directories(_opencv_cuda PRIVATE "${TORCH_HEADERS}" ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(_opencv_cuda PRIVATE ${OpenCV_LIBS})
+set_target_properties(_opencv_cuda PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/..")

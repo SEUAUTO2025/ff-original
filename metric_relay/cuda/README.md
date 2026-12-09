@@ -1,0 +1,69 @@
+# OpenCV CUDA tracking
+
+The A4/A8 configs select `policy.tracking_backend: "cuda"`. Use `"cpu"` to run
+the original frontend. CPU `cv2` and its AP3P-RANSAC/LM implementation are not
+replaced. The extension loads a separate OpenCV CUDA build.
+
+The CUDA frontend keeps two grayscale images on the GPU, uploads the current
+image once per frame, and downloads only sparse corners, LK coordinates, status,
+and errors. It uses 300 corners (from `max_corners`), quality 0.01, minimum distance
+7, block size 5, a 21x21 LK window, maxLevel 3, 18 iterations, and no initial flow.
+The Python filtering and all PnP acceptance thresholds remain unchanged.
+
+OpenCV CUDA and CPU tracking are not numerically identical. CUDA LK uses its
+native internal convergence test; its API has no CPU-style epsilon argument
+(CPU configuration: 0.02). CUDA corner selection and interpolation can also
+change matches and refresh decisions. This backend requires accuracy evaluation.
+
+## Build
+
+Use matching OpenCV and opencv_contrib **5.1.0** source trees. Build in a separate
+directory with CUDA 12.8 or a compatible newer toolkit. On the tested Blackwell
+server, `CUDA_ARCH_BIN=12.0`. Replace the source, install and Python paths below
+for another machine. This does not replace the installed Python `cv2` package.
+
+```sh
+export PATH=/usr/local/cuda-12.8/bin:$PATH
+cmake -S /path/to/opencv -B /path/to/opencv-build \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/path/to/opencv-cuda \
+  -DOPENCV_EXTRA_MODULES_PATH=/path/to/opencv_contrib/modules \
+  -DWITH_CUDA=ON -DCUDA_ARCH_BIN=12.0 -DCUDA_ARCH_PTX= \
+  -DBUILD_LIST=core,imgproc,cudev,cudaarithm,cudafilters,cudawarping,cudafeatures2d,cudaimgproc,cudaoptflow,optflow,ximgproc,imgcodecs,stereo,geometry,features,video,flann \
+  -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF \
+  -DBUILD_EXAMPLES=OFF -DBUILD_opencv_apps=OFF -DWITH_IPP=OFF \
+  -DWITH_CUDNN=OFF -DWITH_CUBLAS=OFF -DWITH_OPENCL=OFF \
+  -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_GTK=OFF -DWITH_QT=OFF
+cmake --build /path/to/opencv-build -j 12
+cmake --install /path/to/opencv-build
+
+# From the repository root; PyTorch supplies the pybind11 headers.
+cmake -S metric_relay/cuda -B /path/to/relay-cuda-build \
+  -DOpenCV_DIR=/path/to/opencv-cuda/lib/cmake/opencv5 \
+  -DPython3_EXECUTABLE=/path/to/environment/bin/python
+cmake --build /path/to/relay-cuda-build -j 4
+```
+
+The resulting `metric_relay/_opencv_cuda*.so` is specific to the Python/platform
+and remains an untracked build artifact. Keep the OpenCV install directory in
+place: the extension links to its libraries using its build RPATH.
+
+Run the usual `python -m metric_relay.run` command with
+`configs/lk_refresh_vggtmu_kitti.json`. A4, native resolution, serial model
+inference, compilation and positional caches are preserved.
+
+On the tested server, Conda ships an older libstdc++ than the OpenCV build needs.
+Use the system runtime for this process (also used for the CPU comparison):
+
+```sh
+export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6
+cd /root/autodl-tmp/ff-dp2-vggtmu-optimise
+/root/autodl-tmp/ff-original-env/bin/python -m metric_relay.run \
+  --config configs/lk_refresh_vggtmu_kitti.json --model depthpro2_l \
+  --sequences 01 02 --output /path/to/new-run --run-key unique-run
+```
+
+The server's OpenCV install is `/root/autodl-tmp/ff-opencv-cuda/install`, and
+its extension build directory is `/root/autodl-tmp/ff-opencv-cuda/extension`.
+
+OpenCV CUDA allocations are outside the PyTorch allocator. For memory comparisons,
+report device-level memory alongside PyTorch allocated/reserved statistics.

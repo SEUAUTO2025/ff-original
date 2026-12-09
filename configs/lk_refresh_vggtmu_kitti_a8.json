@@ -20,7 +20,8 @@
     "min_coverage": 0.0,
     "max_corners": 300,
     "max_depth": 200.0,
-    "parallel_refresh": false
+    "parallel_refresh": false,
+    "tracking_backend": "cuda"
   },
   "save_depth": false,
   "models": {
