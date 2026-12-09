@@ -4,13 +4,13 @@ import torch
 
 
 class CudaTracking:
-    def __init__(self, maximum, device):
+    def __init__(self, maximum, device, *, aligned=False):
         from ._opencv_cuda import CudaTracker
         device = torch.device(device)
         if device.type != 'cuda':
             raise ValueError('CUDA tracking requires a CUDA device')
         index = torch.cuda.current_device() if device.index is None else device.index
-        self.impl = CudaTracker(maximum, index)
+        self.impl = CudaTracker(maximum, index, True) if aligned else CudaTracker(maximum, index)
 
     def set_frame(self, image):
         self.impl.set_frame(image)

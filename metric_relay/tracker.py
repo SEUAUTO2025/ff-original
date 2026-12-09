@@ -27,9 +27,10 @@ class MetricRelay:
         self.policy = policy
         self.fallback = fallback
         self.cuda_tracking = None
-        if policy.tracking_backend == "cuda":
+        if policy.tracking_backend in ("cuda", "cuda_aligned"):
             from .cuda_tracking import CudaTracking
-            self.cuda_tracking = CudaTracking(policy.max_corners, provider.device)
+            self.cuda_tracking = CudaTracking(
+                policy.max_corners, provider.device, aligned=policy.tracking_backend == "cuda_aligned")
         elif policy.tracking_backend != "cpu":
             raise ValueError("Unknown tracking backend: " + policy.tracking_backend)
         self.pose_model_calls = 0

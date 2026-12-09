@@ -1,6 +1,6 @@
 # DP2 + VGGT-mu optimise
 
-A4/A8 use OpenCV CUDA corners and sparse LK; PnP stays on the original CPU OpenCV. The bundled OpenCV patch aligns sparse LK termination with CPU epsilon=0.02 and oscillation midpoint stopping. Build instructions and backend differences: [CUDA tracking](metric_relay/cuda/README.md). Set policy.tracking_backend to cpu to restore the previous frontend.
+A4/A8 default to CUDA corner detection and the CPU-aligned CUDA sparse LK kernel. PnP continues to use CPU OpenCV. Set `policy.tracking_backend` to `cpu` for CPU tracking or `cuda` for the previous OpenCV CUDA LK path. See [CUDA tracking](metric_relay/cuda/README.md) for build instructions and backend differences.
 
 Native resolution, GPU anchor construction, serial A4/A8. DP2 encoder blocks and VGGT-mu encoder/shared trunk blocks use torch.compile(mode="reduce-overhead"). Spatial RoPE caches preserve native outputs and invalidate on geometry, device, dtype or frequency-buffer version changes; training/grad-enabled calls bypass caches. DP2 depth decoder has no separate positional embedding to cache. Solver, loop count, weights, precision and frame-selection policy remain unchanged. Compilation can change floating-point rounding and downstream trajectories; it is not bitwise-equivalent inference. Set models.depthpro2_l.optimisation and pose_fallback.optimisation compile/cache_positions to false for the GPU-anchor baseline.
 

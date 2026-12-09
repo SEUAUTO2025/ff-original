@@ -1,8 +1,9 @@
 # OpenCV CUDA tracking
 
-The A4/A8 configs select `policy.tracking_backend: "cuda"`. Use `"cpu"` to run
-the original frontend. CPU `cv2` and its AP3P-RANSAC/LM implementation are not
-replaced. The extension loads a separate OpenCV CUDA build.
+The A4/A8 configs select `policy.tracking_backend: "cuda_aligned"` by default,
+using CUDA corner detection and the CPU-aligned sparse LK kernel. Select
+`"cpu"` for CPU corners and CPU LK, or `"cuda"` for the previous OpenCV CUDA LK
+path. All three backends use CPU AP3P-RANSAC/LM.
 
 The CUDA frontend keeps two grayscale images on the GPU, uploads the current
 image once per frame, and downloads only sparse corners, LK coordinates, status,
@@ -18,9 +19,13 @@ The epsilon check runs before the oscillation check, as in CPU LK. Each pyramid
 level still permits at most 18 iterations. Both sparse CUDA kernel paths are
 patched; dense optical flow is untouched.
 
-This aligns termination only. CUDA corner selection, interpolation, derivative
-calculation and other native implementation details still differ from CPU, so
-matching coordinates and downstream trajectories need not be identical.
+For `"cuda"`, the patch aligns termination and keeps the original CUDA sampling
+and validity checks. The separate `"cuda_aligned"` kernel follows
+[OpenCV CPU LK](https://github.com/opencv/opencv/blob/5.1.0/modules/video/src/lkpyramid.cpp)
+for the relay's 8-bit grayscale input: reflected image padding, zero-padded
+Scharr gradients, 14-bit bilinear weights, the minimum eigenvalue test,
+window bounds and the final photometric error. The GPU keeps the latest two
+image pyramids for reuse. Floating point sums use a fixed GPU reduction order.
 
 ## Build
 
@@ -48,6 +53,7 @@ cmake --install /path/to/opencv-build
 # From the repository root; PyTorch supplies the pybind11 headers.
 cmake -S metric_relay/cuda -B /path/to/relay-cuda-build \
   -DOpenCV_DIR=/path/to/opencv-cuda/lib/cmake/opencv5 \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=120 \
   -DPython3_EXECUTABLE=/path/to/environment/bin/python
 cmake --build /path/to/relay-cuda-build -j 4
 ```
