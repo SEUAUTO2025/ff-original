@@ -10,10 +10,17 @@ and errors. It uses 300 corners (from `max_corners`), quality 0.01, minimum dist
 7, block size 5, a 21x21 LK window, maxLevel 3, 18 iterations, and no initial flow.
 The Python filtering and all PnP acceptance thresholds remain unchanged.
 
-OpenCV CUDA and CPU tracking are not numerically identical. CUDA LK uses its
-native internal convergence test; its API has no CPU-style epsilon argument
-(CPU configuration: 0.02). CUDA corner selection and interpolation can also
-change matches and refresh decisions. This backend requires accuracy evaluation.
+CUDA sparse LK uses the bundled OpenCV 5.1.0 source patch to match the CPU
+termination rules: stop when the squared displacement is at most 0.02 squared;
+otherwise, if consecutive displacements nearly cancel (each summed component
+has magnitude below 0.01), move back half the last displacement and stop.
+The epsilon check runs before the oscillation check, as in CPU LK. Each pyramid
+level still permits at most 18 iterations. Both sparse CUDA kernel paths are
+patched; dense optical flow is untouched.
+
+This aligns termination only. CUDA corner selection, interpolation, derivative
+calculation and other native implementation details still differ from CPU, so
+matching coordinates and downstream trajectories need not be identical.
 
 ## Build
 
@@ -24,6 +31,8 @@ for another machine. This does not replace the installed Python `cv2` package.
 
 ```sh
 export PATH=/usr/local/cuda-12.8/bin:$PATH
+# Apply once to pristine opencv_contrib 5.1.0, before building.
+patch -d /path/to/opencv_contrib -p1 < /path/to/repo/metric_relay/cuda/opencv-5.1.0-lk-convergence.patch
 cmake -S /path/to/opencv -B /path/to/opencv-build \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/path/to/opencv-cuda \
   -DOPENCV_EXTRA_MODULES_PATH=/path/to/opencv_contrib/modules \
@@ -67,3 +76,13 @@ its extension build directory is `/root/autodl-tmp/ff-opencv-cuda/extension`.
 
 OpenCV CUDA allocations are outside the PyTorch allocator. For memory comparisons,
 report device-level memory alongside PyTorch allocated/reserved statistics.
+
+
+After applying this patch to an existing OpenCV build, rebuild the
+`opencv_cudaoptflow` target and reinstall it; rebuilding only the Python
+extension does not update the LK kernel:
+
+```sh
+cmake --build /root/autodl-tmp/ff-opencv-cuda/build2 --target opencv_cudaoptflow -j 12
+cmake --install /root/autodl-tmp/ff-opencv-cuda/build2
+```

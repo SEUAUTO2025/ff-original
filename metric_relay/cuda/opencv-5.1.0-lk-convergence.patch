@@ -1,0 +1,60 @@
+--- a/modules/cudaoptflow/src/cuda/pyrlk.cu
++++ b/modules/cudaoptflow/src/cuda/pyrlk.cu
+@@ -252,6 +252,7 @@
+         nextPt.x -= c_halfWin_x;
+         nextPt.y -= c_halfWin_y;
+
++        float2 prevDelta = make_float2(0.f, 0.f);
+         for (int k = 0; k < c_iters; ++k)
+         {
+             if (nextPt.x < -c_halfWin_x || nextPt.x >= cols || nextPt.y < -c_halfWin_y || nextPt.y >= rows)
+@@ -302,8 +303,19 @@
+             nextPt.x += delta.x;
+             nextPt.y += delta.y;
+
+-            if (::fabs(delta.x) < 0.01f && ::fabs(delta.y) < 0.01f)
++            // Match CPU calcOpticalFlowPyrLK: EPS first, then oscillation.
++            if (static_cast<double>(delta.x) * delta.x +
++                static_cast<double>(delta.y) * delta.y <= 0.02 * 0.02)
+                 break;
++
++            if (k > 0 && ::fabsf(delta.x + prevDelta.x) < 0.01 &&
++                ::fabsf(delta.y + prevDelta.y) < 0.01)
++            {
++                nextPt.x -= delta.x * 0.5f;
++                nextPt.y -= delta.y * 0.5f;
++                break;
++            }
++            prevDelta = delta;
+         }
+
+         float errval = 0;
+@@ -447,6 +459,7 @@
+         nextPt.x -= c_halfWin_x;
+         nextPt.y -= c_halfWin_y;
+
++        float2 prevDelta = make_float2(0.f, 0.f);
+         for (int k = 0; k < c_iters; ++k)
+         {
+             if (nextPt.x < -c_halfWin_x || nextPt.x >= cols || nextPt.y < -c_halfWin_y || nextPt.y >= rows)
+@@ -496,8 +509,19 @@
+             nextPt.x += delta.x;
+             nextPt.y += delta.y;
+
+-            if (::fabs(delta.x) < 0.01f && ::fabs(delta.y) < 0.01f)
++            // Match CPU calcOpticalFlowPyrLK: EPS first, then oscillation.
++            if (static_cast<double>(delta.x) * delta.x +
++                static_cast<double>(delta.y) * delta.y <= 0.02 * 0.02)
+                 break;
++
++            if (k > 0 && ::fabsf(delta.x + prevDelta.x) < 0.01 &&
++                ::fabsf(delta.y + prevDelta.y) < 0.01)
++            {
++                nextPt.x -= delta.x * 0.5f;
++                nextPt.y -= delta.y * 0.5f;
++                break;
++            }
++            prevDelta = delta;
+         }
+
+         float errval = 0;
