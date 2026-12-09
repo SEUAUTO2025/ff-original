@@ -1,10 +1,14 @@
+# DP2 + VGGT-mu optimise
+
+Native resolution, GPU anchor construction, serial A4/A8. DP2 encoder blocks and VGGT-mu encoder/shared trunk blocks use torch.compile(mode="reduce-overhead"). Spatial RoPE caches preserve native outputs and invalidate on geometry, device, dtype or frequency-buffer version changes; training/grad-enabled calls bypass caches. DP2 depth decoder has no separate positional embedding to cache. Solver, loop count, weights, precision and frame-selection policy remain unchanged. Compilation can change floating-point rounding and downstream trajectories; it is not bitwise-equivalent inference. Set models.depthpro2_l.optimisation and pose_fallback.optimisation compile/cache_positions to false for the GPU-anchor baseline.
+
 # Native-resolution DP2 + VGGT-mu with GPU anchor construction
 
 Serial A4. DP2 dense depth remains on GPU; only sparse LK depth samples transfer to CPU. Cache homogeneous pixel grid on GPU and build dense anchor points on GPU, preserving invalid-depth masking. No input resize.
 
 # LK relay + VGGT-μ at every depth refresh
 
-本分支 `lk-reverse-pnp-pose-fallback` 当前版本：每次重新预测深度，同时使用 VGGT-μ 预测当前帧相对上一帧的位姿。旧版“反向 PnP 失败才调用 VGGT-μ”保留在提交 `feaca3c`。四个深度模型保留各自原生预处理，使用数据集内参；A4、累计保留率 50%、最多 300 个角点。
+本分支 `dp2-vggtmu-optimise` 当前版本：每次重新预测深度，同时使用 VGGT-μ 预测当前帧相对上一帧的位姿。旧版“反向 PnP 失败才调用 VGGT-μ”保留在提交 `feaca3c`。四个深度模型保留各自原生预处理，使用数据集内参；A4、累计保留率 50%、最多 300 个角点。
 
 - 首帧：预测深度，以单位矩阵设定世界坐标原点，初始化选点；没有前一帧，不调用双帧位姿模型。
 - 非刷新帧：上一帧到当前帧做 LK，保留固定锚点三维点，用正向 PnP 定位当前帧并重投影深度。

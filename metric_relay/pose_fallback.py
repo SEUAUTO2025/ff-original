@@ -13,6 +13,9 @@ class VGGTMuFallback:
         from vggtmu import VGGTMu
         self.device = device
         self.model = VGGTMu.from_pretrained(config['checkpoint']).to(device).eval()
+        self.optimisation = config.get('optimisation', {})
+        from .optimisation import optimise_vggt
+        optimise_vggt(self.model, self.optimisation)
 
     @torch.inference_mode()
     def predict(self, previous_rgb, current_rgb, previous_K, current_K):

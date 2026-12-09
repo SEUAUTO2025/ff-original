@@ -32,7 +32,12 @@
       ],
       "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
       "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output",
-      "checkpoint_url": "https://ml-site.cdn-apple.com/models/depth-pro-2/depthpro2-l-tegstu7fim.pt"
+      "checkpoint_url": "https://ml-site.cdn-apple.com/models/depth-pro-2/depthpro2-l-tegstu7fim.pt",
+      "optimisation": {
+        "compile": true,
+        "compile_mode": "reduce-overhead",
+        "cache_positions": true
+      }
     },
     "moge2_vitl": {
       "kind": "moge",
@@ -87,6 +92,11 @@
     "package": "vggtmu==1.1.1",
     "native_geometry": "official load_images: aspect crop [1:2,2:1], long side 256, patch16; dataset focal conditioning",
     "translation": "official predicted metric scale",
-    "source": "https://github.com/davnords/VGGT-Mu"
+    "source": "https://github.com/davnords/VGGT-Mu",
+    "optimisation": {
+      "compile": true,
+      "compile_mode": "reduce-overhead",
+      "cache_positions": true
+    }
   }
 }

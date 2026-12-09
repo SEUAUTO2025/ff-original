@@ -88,6 +88,8 @@ class MetricRelay:
         self.pixel_grid = self.projector.pixel_grid
 
     def step(self, rgb, K, index):
+        if self.provider.config.get('optimisation', {}).get('compile', False) or getattr(self.fallback, 'optimisation', {}).get('compile', False):
+            torch.compiler.cudagraph_mark_step_begin()
         frame = self.provider.prepare(rgb, K)
         current = gray(frame.rgb)
         pose_source = 'pnp'
