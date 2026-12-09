@@ -1,3 +1,7 @@
+# DP2 + VGGT-mu 512x288 A4
+
+Use configs/dp2_vggtmu_512x288_a4.json for KITTI 01. Resize RGB to 512x288 with INTER_AREA, scale K along x/y, then use each model native preprocessing. Serial depth/pose, A4/R50, 300 corners; metrics retain original GT camera geometry and Sim(3).
+
 # LK relay + VGGT-μ at every depth refresh
 
 本分支 `lk-reverse-pnp-pose-fallback` 当前版本：每次重新预测深度，同时使用 VGGT-μ 预测当前帧相对上一帧的位姿。旧版“反向 PnP 失败才调用 VGGT-μ”保留在提交 `feaca3c`。四个深度模型保留各自原生预处理，使用数据集内参；A4、累计保留率 50%、最多 300 个角点。

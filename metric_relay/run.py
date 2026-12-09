@@ -43,7 +43,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
         from .pose_fallback import VGGTMuFallback
         fallback = VGGTMuFallback(config['pose_fallback'], config.get('device', 'cuda'))
         dump(output/'run_config.json', dict(model=model_name, model_config=config['models'][model_name],
-                                          policy=asdict(policy), pose_fallback=config['pose_fallback'], sequences=selected, max_frames=max_frames))
+                                          policy=asdict(policy), pose_fallback=config['pose_fallback'], sequences=selected, max_frames=max_frames, input_size=config.get('input_size')))
         datasets = [(seq, open_sequence(config, seq, max_frames)) for seq in selected]
         total = sum(len(data) for _, data in datasets)
         done = 0
@@ -57,6 +57,11 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                 for index in range(len(data)):
                     try:
                         rgb, K = data.frame(index)
+                        if config.get('input_size') is not None:
+                            width, height = config['input_size']
+                            source_h, source_w = rgb.shape[:2]
+                            rgb = cv2.resize(rgb, (width, height), interpolation=cv2.INTER_AREA)
+                            K = np.diag([width/source_w, height/source_h, 1.]) @ K
                         result = tracker.step(rgb, K, index)
                     except TrackingLost as exc:
                         failure = str(exc)
@@ -106,6 +111,7 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                 state.finish('failed', 'Stopped on first tracking failure; remaining sequences were not attempted')
                 return 2
             state.update(progress=dict(done=done, total=total, completed_sequences=len(summary['rows']), failed_sequences=len(summary['failures'])))
+            tracker.close()
             del tracker
             torch.cuda.empty_cache()
         if summary['failures']:
