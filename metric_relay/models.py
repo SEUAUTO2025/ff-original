@@ -41,8 +41,8 @@ class DepthPro2(DepthProvider):
         # Native infer pads bottom/right to multiples of 32 internally and unpads
         # its output. Tracking and calibrated K remain on the original image grid.
         prediction = self.model.infer(self.transform(frame.rgb), f_px=float(frame.K[0, 0]))
-        depth = prediction['depth'].float().cpu().numpy()
-        return depth, np.isfinite(depth) & (depth > 0)
+        depth = prediction['depth'].float()
+        return depth, torch.isfinite(depth) & (depth > 0)
 
 
 class MoGe(DepthProvider):

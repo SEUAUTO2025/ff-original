@@ -1,3 +1,7 @@
+# Native-resolution DP2 + VGGT-mu with GPU anchor construction
+
+Serial A4. DP2 dense depth remains on GPU; only sparse LK depth samples transfer to CPU. Cache homogeneous pixel grid on GPU and build dense anchor points on GPU, preserving invalid-depth masking. No input resize.
+
 # LK relay + VGGT-μ at every depth refresh
 
 本分支 `lk-reverse-pnp-pose-fallback` 当前版本：每次重新预测深度，同时使用 VGGT-μ 预测当前帧相对上一帧的位姿。旧版“反向 PnP 失败才调用 VGGT-μ”保留在提交 `feaca3c`。四个深度模型保留各自原生预处理，使用数据集内参；A4、累计保留率 50%、最多 300 个角点。

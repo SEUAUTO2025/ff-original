@@ -1,6 +1,7 @@
 """Pixel-coordinate geometry adapted from experiments/relay_round1/shared.py."""
 import cv2
 import numpy as np
+import torch
 
 
 def gray(rgb):
@@ -42,8 +43,15 @@ def sample_points(depth, valid, uv, K):
     ij = np.rint(uv).astype(int)
     keep = ((ij[:, 0] >= 0) & (ij[:, 0] < w) & (ij[:, 1] >= 0) & (ij[:, 1] < h))
     ix = np.clip(ij[:, 0], 0, w - 1); iy = np.clip(ij[:, 1], 0, h - 1)
-    z = depth[iy, ix]
-    keep &= valid[iy, ix] & np.isfinite(z) & (z > 1e-5)
+    if torch.is_tensor(depth):
+        gx = torch.as_tensor(ix, device=depth.device)
+        gy = torch.as_tensor(iy, device=depth.device)
+        # Only sparse LK samples cross to the CPU; the dense depth stays on GPU.
+        samples = torch.stack((depth[gy, gx], valid[gy, gx].float())).cpu().numpy()
+        z, sampled_valid = samples[0], samples[1].astype(bool)
+    else:
+        z, sampled_valid = depth[iy, ix], valid[iy, ix]
+    keep &= sampled_valid & np.isfinite(z) & (z > 1e-5)
     return backproject(uv[keep], z[keep], K), keep
 
 
@@ -82,14 +90,22 @@ def pnp(points, uv, K, shape, seed=42):
 
 class DepthProjector:
     """Nearest visible surface, four-neighbour splatting; holes stay invalid."""
-    def __init__(self, depth, valid, K, device):
-        import torch
+    def __init__(self, depth, valid, K, device, pixel_grid=None):
         self.device = device
         h, w = depth.shape
-        y, x = np.indices((h, w))
-        uv = np.c_[x[valid], y[valid]]
-        xyz = backproject(uv, depth[valid], K)
-        self.xyz = torch.as_tensor(xyz.T.copy(), device=device)
+        depth = torch.as_tensor(depth, device=device, dtype=torch.float32)
+        valid = torch.as_tensor(valid, device=device, dtype=torch.bool)
+        if pixel_grid is None or pixel_grid.shape[1:] != (h, w):
+            y, x = torch.meshgrid(torch.arange(h, device=device, dtype=torch.float32),
+                                  torch.arange(w, device=device, dtype=torch.float32), indexing='ij')
+            pixel_grid = torch.stack((x, y, torch.ones_like(x)))
+        self.pixel_grid = pixel_grid
+        inverse_K = torch.as_tensor(np.linalg.inv(K), device=device, dtype=torch.float32)
+        rays = inverse_K @ pixel_grid.reshape(3, -1)
+        rays = rays / rays[2:3]
+        points = rays * depth.reshape(1, -1)
+        # Retain a fixed-size dense grid; invalid source pixels never splat.
+        self.xyz = torch.where(valid.reshape(1, -1), points, float('nan'))
 
     def project(self, transform, K, shape):
         import torch
