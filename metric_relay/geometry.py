@@ -106,15 +106,26 @@ class DepthProjector:
         points = rays * depth.reshape(1, -1)
         # Retain a fixed-size dense grid; invalid source pixels never splat.
         self.xyz = torch.where(valid.reshape(1, -1), points, float('nan'))
+        self._cuda_splat = None
+        if self.xyz.is_cuda and torch.version.cuda is not None:
+            try:
+                from .cuda_projection import splat_depth
+            except ModuleNotFoundError as exc:
+                if exc.name != 'triton':
+                    raise
+            else:
+                self._cuda_splat = splat_depth
 
     def project(self, transform, K, shape):
-        import torch
         h, w = shape
         T = torch.as_tensor(transform, device=self.device, dtype=torch.float32)
         k = torch.as_tensor(K, device=self.device, dtype=torch.float32)
         points = T[:3, :3] @ self.xyz + T[:3, 3:4]
         z = points[2]
         px = k @ points
+        if self._cuda_splat is not None and h and w and z.numel():
+            return self._cuda_splat(px, z, shape)
+
         x, y = px[0] / px[2], px[1] / px[2]
         finite = torch.isfinite(x) & torch.isfinite(y) & torch.isfinite(z) & (z > 1e-5)
         x = torch.where(finite, x, 0); y = torch.where(finite, y, 0)
