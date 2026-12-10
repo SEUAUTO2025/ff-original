@@ -12,7 +12,8 @@
     "max_corners": 300,
     "max_depth": 200.0,
     "parallel_refresh": false,
-    "tracking_backend": "cuda_aligned"
+    "tracking_backend": "cuda_aligned",
+    "refresh_pose": "reposed_age"
   },
   "save_depth": false,
   "models": {

@@ -86,6 +86,8 @@ def run(config, model_name, output, run_key, sequences=None, max_frames=None):
                 np.save(directory/'poses_gt.npy', gt)
                 metrics.update(sequence=sequence, depth_calls=tracker.depth_calls, pose_model_calls=tracker.pose_model_calls,
                                actions=dict(Counter(actions)), processed_shape=[result['height'], result['width']])
+                if policy.refresh_pose == 'reposed_age':
+                    metrics.update(reposed_attempts=tracker.reposed_attempts, reposed_calls=tracker.reposed_calls)
                 dump(directory/'metrics.json', metrics)
                 summary['rows'].append(metrics)
                 print('RESULT '+json.dumps(metrics), flush=True)

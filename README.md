@@ -1,16 +1,41 @@
-# DP2 + VGGT-mu optimise
+# DP2-L + VGGT-μ + RePoseD
+
+The A4 and A8 KITTI configs set `policy.refresh_pose` to `reposed_age`.
+An anchor-age refresh with at least the configured LK retention ratio tries
+calibrated RePoseD using the old anchor and the new DP2-L depth. Rejected
+RePoseD estimates and other refreshes use VGGT-μ on adjacent frames.
+Relay frames use the existing AP3P and fused CUDA depth reprojection.
+
+Install the tested PoseLib revision in the inference environment. Building
+it requires CMake, a C++17 compiler, and Eigen 3 headers.
+
+```sh
+python -m pip install 'git+https://github.com/PoseLib/PoseLib.git@6a636b1d84273d5e3ba97676463476569611572a'
+```
+
+Run DP2-L with the KITTI entry point. A4 uses
+`configs/lk_refresh_vggtmu_kitti.json` and A8 uses
+`configs/lk_refresh_vggtmu_kitti_a8.json`. Set `policy.refresh_pose` to
+`vggt_mu` for the original refresh strategy. Per-sequence metrics record
+`reposed_attempts`, `reposed_calls`, and VGGT-μ `pose_model_calls`.
+
+```sh
+/root/autodl-tmp/ff-original-env/bin/python -m metric_relay.run --config configs/lk_refresh_vggtmu_kitti.json --model depthpro2_l --sequences 01 02 --output /path/to/new-run --run-key unique-run
+```
+
+## Inherited inference optimisations
 
 A4/A8 default to CUDA corner detection and the CPU-aligned CUDA sparse LK kernel. PnP continues to use CPU OpenCV. Set `policy.tracking_backend` to `cpu` for CPU tracking or `cuda` for the previous OpenCV CUDA LK path. See [CUDA tracking](metric_relay/cuda/README.md) for build instructions and backend differences.
 
-Native resolution, GPU anchor construction, serial A4/A8. DP2 encoder blocks and VGGT-mu encoder/shared trunk blocks use torch.compile(mode="reduce-overhead"). Spatial RoPE caches preserve native outputs and invalidate on geometry, device, dtype or frequency-buffer version changes; training/grad-enabled calls bypass caches. DP2 depth decoder has no separate positional embedding to cache. Solver, loop count, weights, precision and frame-selection policy remain unchanged. Compilation can change floating-point rounding and downstream trajectories; it is not bitwise-equivalent inference. Set models.depthpro2_l.optimisation and pose_fallback.optimisation compile/cache_positions to false for the GPU-anchor baseline.
+Native resolution, GPU anchor construction, serial A4/A8. DP2 encoder blocks and VGGT-mu encoder/shared trunk blocks use torch.compile(mode="reduce-overhead"). Spatial RoPE caches preserve native outputs and invalidate on geometry, device, dtype or frequency-buffer version changes; training/grad-enabled calls bypass caches. DP2 depth decoder has no separate positional embedding to cache. The relay solver is AP3P. VGGT-μ runs 12 loop steps on fallback. The weights and precision match the optimise baseline. Compilation can change floating-point rounding and downstream trajectories; it is not bitwise-equivalent inference. Set models.depthpro2_l.optimisation and pose_fallback.optimisation compile/cache_positions to false for the GPU-anchor baseline.
 
 # Native-resolution DP2 + VGGT-mu with GPU anchor construction
 
 Serial A4. DP2 dense depth remains on GPU; only sparse LK depth samples transfer to CPU. Cache homogeneous pixel grid on GPU and build dense anchor points on GPU, preserving invalid-depth masking. No input resize.
 
-# LK relay + VGGT-μ at every depth refresh
+## Original VGGT-μ refresh strategy
 
-本分支 `dp2-vggtmu-optimise` 当前版本：每次重新预测深度，同时使用 VGGT-μ 预测当前帧相对上一帧的位姿。旧版“反向 PnP 失败才调用 VGGT-μ”保留在提交 `feaca3c`。四个深度模型保留各自原生预处理，使用数据集内参；A4、累计保留率 50%、最多 300 个角点。
+`dp2-vggtmu-optimise` 的基线策略（`policy.refresh_pose=vggt_mu`）：每次重新预测深度，同时使用 VGGT-μ 预测当前帧相对上一帧的位姿。旧版“反向 PnP 失败才调用 VGGT-μ”保留在提交 `feaca3c`。四个深度模型保留各自原生预处理，使用数据集内参；A4、累计保留率 50%、最多 300 个角点。
 
 - 首帧：预测深度，以单位矩阵设定世界坐标原点，初始化选点；没有前一帧，不调用双帧位姿模型。
 - 非刷新帧：上一帧到当前帧做 LK，保留固定锚点三维点，用正向 PnP 定位当前帧并重投影深度。
@@ -21,11 +46,7 @@ Serial A4. DP2 dense depth remains on GPU; only sparse LK depth samples transfer
 
 VGGT-μ 使用 `vggtmu==1.1.1`，官方 256 长边/16 patch 预处理、双帧 `predict` 与默认 pose averaging。其输入几何与深度模型独立。
 
-```sh
-/root/autodl-tmp/ff-original-env/bin/python -m metric_relay.run --config configs/lk_refresh_vggtmu_kitti.json --model depthpro2_l --sequences 01 02 --output /path/to/new-run --run-key unique-run
-```
-
-A8 对照实验使用 `configs/lk_refresh_vggtmu_kitti_a8.json`，默认测试 KITTI 00–10；仅将锚龄改为 8，其他设置与 A4 相同。并行启动时为各实验指定独立的 `--output` 和 `--run-key`。
+A8 使用 `configs/lk_refresh_vggtmu_kitti_a8.json`，默认测试 KITTI 00–10。锚龄为 8，其他设置与 A4 相同。并行启动时为各实验指定独立的 `--output` 和 `--run-key`。
 
 配置位于上述 JSON；其他支持的深度模型为 `moge2_vitl`、`moge3_vitl`、`da3metric_large`。依赖目录 `/root/autodl-tmp/ff-pose-fallback-deps`，VGGT-μ 权重 `/root/autodl-tmp/ff-original-weights/vggtmu.pt`。
 

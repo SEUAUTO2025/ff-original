@@ -19,6 +19,7 @@ class Policy:
     max_depth: float = 200.
     parallel_refresh: bool = False
     tracking_backend: str = "cpu"
+    refresh_pose: str = "vggt_mu"
 
 
 class MetricRelay:
@@ -33,6 +34,10 @@ class MetricRelay:
                 policy.max_corners, provider.device, aligned=policy.tracking_backend == "cuda_aligned")
         elif policy.tracking_backend != "cpu":
             raise ValueError("Unknown tracking backend: " + policy.tracking_backend)
+        if policy.refresh_pose not in ('vggt_mu', 'reposed_age'):
+            raise ValueError('Unknown refresh pose policy: ' + policy.refresh_pose)
+        self.reposed_attempts = 0
+        self.reposed_calls = 0
         self.pose_model_calls = 0
         self.anchor_id = -1
         self.prev_gray = None
@@ -89,6 +94,9 @@ class MetricRelay:
         self.xyz = xyz
         self.last_uv = uv[keep]
         self.ids = np.arange(len(xyz))
+        if self.policy.refresh_pose == 'reposed_age':
+            self.anchor_uv = self.last_uv
+            self.anchor_K = frame.K.copy()
         self.initial_count = len(xyz)
         self.anchor_pose = pose.copy()
         self.anchor_id = index
@@ -125,13 +133,31 @@ class MetricRelay:
                     reason = 'low_coverage'
             refresh = due or ratio < self.policy.min_track_ratio or transform is None or coverage < self.policy.min_coverage
             if refresh:
-                # Every fresh depth frame also receives a learned pairwise pose.
-                (depth, valid), current_to_previous = self._refresh_predictions(frame, rgb, K)
-                self.pose_model_calls += 1
-                pose_source = 'vggt_mu'
                 action = 'refresh_'+reason
                 inliers = 0
-                pose = self.prev_pose @ current_to_previous
+                use_reposed = (self.policy.refresh_pose == 'reposed_age' and due
+                               and ratio >= self.policy.min_track_ratio)
+                pose_source = 'vggt_mu'
+                if use_reposed:
+                    from .reposed import estimate
+                    depth, valid = self._depth(frame)
+                    self.reposed_attempts += 1
+                    transform, inliers = estimate(
+                        self.anchor_uv[ids], self.xyz[ids], tracked_uv, depth, valid,
+                        self.anchor_K, frame.K, 42 + index)
+                    if transform is not None:
+                        pose = self.anchor_pose @ np.linalg.inv(transform)
+                        self.reposed_calls += 1
+                        pose_source = 'reposed'
+                    else:
+                        inliers = 0
+                        current_to_previous = self.fallback.predict(
+                            self.prev_rgb, rgb, self.prev_input_K, K)
+                else:
+                    (depth, valid), current_to_previous = self._refresh_predictions(frame, rgb, K)
+                if pose_source == 'vggt_mu':
+                    pose = self.prev_pose @ current_to_previous
+                    self.pose_model_calls += 1
                 # Start a new set of current-frame corners after every refresh.
                 self._anchor(frame, current, pose, depth, valid, index)
                 coverage = float(valid.float().mean())
