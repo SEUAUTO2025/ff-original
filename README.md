@@ -1,3 +1,16 @@
+# VGGT-μ + DP2-B · KITTI A16
+
+本分支的 A16 配置为 `configs/dp2b-A16.json`。运行时选择 `depthpro2_b`。锚帧最多使用 16 帧，跟踪点保留率低于 50% 时可提前刷新。刷新帧使用 DP2-B 更新深度，使用 VGGT-μ 估计位姿。
+
+在已有实验环境中，从仓库根目录运行。配置沿用实验服务器的数据、依赖和权重路径，换机时请更新对应路径。首次构建 CUDA 跟踪扩展见 [CUDA tracking](metric_relay/cuda/README.md)。
+
+```sh
+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 \
+  /root/autodl-tmp/ff-original-env/bin/python -m metric_relay.run \
+  --config configs/dp2b-A16.json --model depthpro2_b \
+  --output /path/to/new-run --run-key dp2b-a16
+```
+
 # DP2 + VGGT-mu optimise
 
 A4/A8 default to CUDA corner detection and the CPU-aligned CUDA sparse LK kernel. PnP continues to use CPU OpenCV. Set `policy.tracking_backend` to `cpu` for CPU tracking or `cuda` for the previous OpenCV CUDA LK path. See [CUDA tracking](metric_relay/cuda/README.md) for build instructions and backend differences.

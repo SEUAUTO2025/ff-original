@@ -33,7 +33,7 @@ class DepthPro2(DepthProvider):
         from depth_pro_2 import create_model_and_transforms
         from depth_pro_2.model import PRESETS
         # Calibrated focal length is supplied at every anchor: no FOV network needed.
-        preset = replace(PRESETS['depthpro2-l'], checkpoint_uri=config['checkpoint'], fov_checkpoint_uri=None)
+        preset = replace(PRESETS[config.get('preset', 'depthpro2-l')], checkpoint_uri=config['checkpoint'], fov_checkpoint_uri=None)
         self.model, self.transform = create_model_and_transforms(preset, device=device, precision=torch.bfloat16)
         from .optimisation import optimise_dp2
         optimise_dp2(self.model, config.get('optimisation', {}))
