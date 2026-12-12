@@ -1,0 +1,94 @@
+{
+  "dataset_root": "/root/autodl-tmp/datasets/kitti_odometry/dataset",
+  "device": "cuda",
+  "sequences": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+  ],
+  "policy": {
+    "anchor_age": 4,
+    "min_track_ratio": 0.5,
+    "min_coverage": 0.0,
+    "max_corners": 300,
+    "max_depth": 200.0,
+    "parallel_refresh": false,
+    "tracking_backend": "cuda_aligned"
+  },
+  "save_depth": false,
+  "models": {
+    "depthpro2_l": {
+      "kind": "depthpro2",
+      "checkpoint": "/root/autodl-tmp/ff-original-weights/depthpro2-l.pt",
+      "python_paths": [
+        "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+      ],
+      "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+      "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output",
+      "checkpoint_url": "https://ml-site.cdn-apple.com/models/depth-pro-2/depthpro2-l-tegstu7fim.pt",
+      "optimisation": {
+        "compile": true,
+        "compile_mode": "reduce-overhead",
+        "cache_positions": true
+      },
+      "preset": "depthpro2-l"
+    },
+    "depthpro2_b": {
+      "kind": "depthpro2",
+      "checkpoint": "/root/autodl-tmp/ff-lk-pose-fallback-runs/dp2-b-native-NZRCPn/depthpro2-b.pt",
+      "python_paths": [
+        "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+      ],
+      "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+      "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output",
+      "checkpoint_url": "https://ml-site.cdn-apple.com/models/depth-pro-2/depthpro2-b-xb7m9egktw.pt",
+      "optimisation": {
+        "compile": true,
+        "compile_mode": "reduce-overhead",
+        "cache_positions": true
+      },
+      "preset": "depthpro2-b"
+    },
+    "depthpro2_s": {
+      "kind": "depthpro2",
+      "checkpoint": "/root/autodl-tmp/ff-original-weights/depthpro2-s.pt",
+      "python_paths": [
+        "/root/autodl-tmp/ff-original-deps/depth-pro-2/src"
+      ],
+      "upstream_revision": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+      "native_geometry": "full input resolution; internal replicate pad to multiple of 32, patch16; unpad output",
+      "checkpoint_url": "https://ml-site.cdn-apple.com/models/depth-pro-2/depthpro2-s-bgcc6f8bg3.pt",
+      "optimisation": {
+        "compile": true,
+        "compile_mode": "reduce-overhead",
+        "cache_positions": true
+      },
+      "preset": "depthpro2-s"
+    }
+  },
+  "stop_on_tracking_failure": false,
+  "pose_fallback": {
+    "kind": "vggt_mu",
+    "checkpoint": "/root/autodl-tmp/ff-original-weights/vggtmu.pt",
+    "python_paths": [
+      "/root/autodl-tmp/ff-pose-fallback-deps"
+    ],
+    "package": "vggtmu==1.1.1",
+    "native_geometry": "official load_images: aspect crop [1:2,2:1], long side 256, patch16; dataset focal conditioning",
+    "translation": "official predicted metric scale",
+    "source": "https://github.com/davnords/VGGT-Mu",
+    "optimisation": {
+      "compile": true,
+      "compile_mode": "reduce-overhead",
+      "cache_positions": true
+    }
+  }
+}

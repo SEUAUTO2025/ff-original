@@ -1,3 +1,7 @@
+## v2 · CUDA Graph 扩展
+
+本分支的新入口在 [cudaextra](cudaextra/README.md)。先执行 `cd cudaextra`，根目录原有入口保留为历史版本。
+
 # DP2 + VGGT-mu optimise
 
 A4/A8 default to CUDA corner detection and the CPU-aligned CUDA sparse LK kernel. PnP continues to use CPU OpenCV. Set `policy.tracking_backend` to `cpu` for CPU tracking or `cuda` for the previous OpenCV CUDA LK path. See [CUDA tracking](metric_relay/cuda/README.md) for build instructions and backend differences.
